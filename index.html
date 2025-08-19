@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodología Kimball - Presentación Interactiva</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor"></div>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Metodología Kimball</h1>
+            <ul class="nav-menu">
+                <li><a href="#intro">Introducción</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle">
+                        Kimball <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#conceptos">Conceptos</a></li>
+                        <li><a href="#proceso">Proceso</a></li>
+                        <li><a href="#ejemplos">Ejemplos</a></li>
+                        <li><a href="#comparacion">Comparación</a></li>
+                        <li><a href="#ciclo-vida">Ciclo de Vida</a></li>
+                        <li><a href="#productos-union">Productos Unión Kimball</a></li>
+                    </ul>
+                </li>
+                <li><a href="#inmon">Metodología Inmon</a></li>
+                <li><a href="#crisp-dm">CRISP-DM Minería y Big Data</a></li>
+                <li><button class="print-btn" onclick="generatePDF()">
+                    <i class="fas fa-file-pdf"></i> Generar PDF
+                </button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Elementos flotantes -->
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        
+        <!-- Partículas -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">Metodología Kimball</h1>
+            <p class="hero-subtitle">El enfoque dimensional para Data Warehousing</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <i class="fas fa-database"></i>
+                    <span>Bottom-Up</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Orientado al Negocio</span>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-rocket"></i>
+                    <span>Entrega Rápida</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ondas -->
+        <div class="wave-container">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+    </section>
+
+    <!-- Hero Section Inmon -->
+    <section class="hero" style="background: linear-gradient(135deg, #000000, #1a1a1a, #2d3748); color: white; min-height: 70vh;">
+        <!-- Elementos flotantes -->
+        <div class="floating-elements">
+            <div class="floating-element" style="background: rgba(245, 158, 11, 0.1);"></div>
+            <div class="floating-element" style="background: rgba(245, 158, 11, 0.1);"></div>
+            <div class="floating-element" style="background: rgba(245, 158, 11, 0.1);"></div>
+            <div class="floating-element" style="background: rgba(245, 158, 11, 0.1);"></div>
+            <div class="floating-element" style="background: rgba(245, 158, 11, 0.1);"></div>
+        </div>
+        
+        <!-- Partículas -->
+        <div class="particles">
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+            <div class="particle" style="background: rgba(245, 158, 11, 0.6);"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title" style="background: linear-gradient(45deg, #ffffff, #f59e0b, #d97706, #ffffff); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Metodología Inmon</h1>
+            <p class="hero-subtitle">El enfoque empresarial para Data Warehousing</p>
+            <div class="hero-stats">
+                <div class="stat" style="background: rgba(245, 158, 11, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(245, 158, 11, 0.3);">
+                    <i class="fas fa-building" style="color: #f59e0b;"></i>
+                    <span>Top-Down</span>
+                </div>
+                <div class="stat" style="background: rgba(245, 158, 11, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(245, 158, 11, 0.3);">
+                    <i class="fas fa-shield-alt" style="color: #f59e0b;"></i>
+                    <span>Integridad de Datos</span>
+                </div>
+                <div class="stat" style="background: rgba(245, 158, 11, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(245, 158, 11, 0.3);">
+                    <i class="fas fa-industry" style="color: #f59e0b;"></i>
+                    <span>Escala Empresarial</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ondas específicas para Inmon -->
+        <div class="wave-container">
+            <div class="wave" style="background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 120\" preserveAspectRatio=\"none\"><path d=\"M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z\" opacity=\".25\" fill=\"%23f59e0b\"></path><path d=\"M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z\" opacity=\".5\" fill=\"%23f59e0b\"></path><path d=\"M0,0V5.63C149.93,59,314.09,71.32,477.53,37.88c174.54-35.78,349.33-123.85,536.5-108.73c109.73,8.86,210.85,40.24,302.97,75.38V0Z\" opacity=\".75\" fill=\"%23f59e0b\"></path></svg>') repeat-x;"></div>
+            <div class="wave" style="background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 120\" preserveAspectRatio=\"none\"><path d=\"M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z\" opacity=\".25\" fill=\"%23d97706\"></path><path d=\"M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z\" opacity=\".5\" fill=\"%23d97706\"></path><path d=\"M0,0V5.63C149.93,59,314.09,71.32,477.53,37.88c174.54-35.78,349.33-123.85,536.5-108.73c109.73,8.86,210.85,40.24,302.97,75.38V0Z\" opacity=\".75\" fill=\"%23d97706\"></path></svg>') repeat-x;"></div>
+            <div class="wave" style="background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 120\" preserveAspectRatio=\"none\"><path d=\"M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z\" opacity=\".25\" fill=\"%23b45309\"></path><path d=\"M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z\" opacity=\".5\" fill=\"%23b45309\"></path><path d=\"M0,0V5.63C149.93,59,314.09,71.32,477.53,37.88c174.54-35.78,349.33-123.85,536.5-108.73c109.73,8.86,210.85,40.24,302.97,75.38V0Z\" opacity=\".75\" fill=\"%23b45309\"></path></svg>') repeat-x;"></div>
+        </div>
+    </section>
+
+    <!-- Introducción -->
+    <section id="intro" class="section">
+        <div class="container">
+            <h2 class="section-title">¿Qué es la Metodología Kimball?</h2>
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Filosofía</h3>
+                    <p>Enfoque <strong>bottom-up</strong> que comienza con data marts específicos y evoluciona hacia un data warehouse empresarial completo.</p>
+                </div>
+                <div class="intro-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Orientación</h3>
+                    <p>Centrado en las <strong>necesidades del negocio</strong> y la facilidad de uso para analistas y usuarios finales.</p>
+                </div>
+                <div class="intro-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Velocidad</h3>
+                    <p>Permite <strong>entregas rápidas</strong> de valor con resultados tangibles en corto tiempo.</p>
+                </div>
+            </div>
+            
+            <!-- Separador -->
+            <div style="margin: 4rem 0; text-align: center;">
+                <div style="height: 2px; background: linear-gradient(to right, transparent, #e2e8f0, transparent); margin: 2rem 0;"></div>
+                <h3 style="color: #64748b; font-size: 1.2rem; margin: 2rem 0;">Metodologías de Data Warehousing</h3>
+            </div>
+            
+            <!-- Sección Inmon -->
+            <h2 class="section-title" style="margin-top: 3rem;">¿Qué es la Metodología Inmon?</h2>
+            <div class="intro-grid">
+                <div class="intro-card" style="border-left: 4px solid #f59e0b;">
+                    <i class="fas fa-building" style="color: #f59e0b;"></i>
+                    <h3>Filosofía</h3>
+                    <p>Enfoque <strong>top-down</strong> que comienza con un modelo empresarial completo y normalizado, creando un data warehouse centralizado.</p>
+                </div>
+                <div class="intro-card" style="border-left: 4px solid #f59e0b;">
+                    <i class="fas fa-shield-alt" style="color: #f59e0b;"></i>
+                    <h3>Integridad</h3>
+                    <p>Prioriza la <strong>consistencia de datos</strong> y la eliminación de redundancias a través de normalización empresarial.</p>
+                </div>
+                <div class="intro-card" style="border-left: 4px solid #f59e0b;">
+                    <i class="fas fa-hourglass-half" style="color: #f59e0b;"></i>
+                    <h3>Robustez</h3>
+                    <p>Arquitectura <strong>sólida y escalable</strong> ideal para organizaciones grandes con regulaciones estrictas.</p>
+                </div>
+            </div>
+            
+
+        </div>
+    </section>
+
+    <!-- Conceptos Clave -->
+    <section id="conceptos" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Conceptos Fundamentales</h2>
+            
+            <!-- Tablas de Hechos vs Dimensiones -->
+            <div class="concept-comparison">
+                <div class="concept-card fact-table">
+                    <h3><i class="fas fa-table"></i> Tablas de Hechos</h3>
+                    <div class="table-example">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha_ID</th>
+                                    <th>Producto_ID</th>
+                                    <th>Cliente_ID</th>
+                                    <th>Ventas</th>
+                                    <th>Cantidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>20240115</td>
+                                    <td>PRD001</td>
+                                    <td>CLI123</td>
+                                    <td>$1,500</td>
+                                    <td>3</td>
+                                </tr>
+                                <tr>
+                                    <td>20240115</td>
+                                    <td>PRD002</td>
+                                    <td>CLI456</td>
+                                    <td>$2,300</td>
+                                    <td>1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><strong>Características:</strong> Métricas numéricas, claves foráneas, datos transaccionales</p>
+                </div>
+
+                <div class="concept-card dimension-table">
+                    <h3><i class="fas fa-tags"></i> Tablas de Dimensiones</h3>
+                    <div class="table-example">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Producto_ID</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Marca</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PRD001</td>
+                                    <td>Laptop Gaming</td>
+                                    <td>Electrónicos</td>
+                                    <td>TechBrand</td>
+                                </tr>
+                                <tr>
+                                    <td>PRD002</td>
+                                    <td>Mouse Inalámbrico</td>
+                                    <td>Accesorios</td>
+                                    <td>AccessCorp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><strong>Características:</strong> Atributos descriptivos, contexto del negocio, filtros y agrupaciones</p>
+                </div>
+            </div>
+
+            <!-- Esquema Estrella -->
+            <div class="star-schema">
+                <h3>Esquema Estrella - Ejemplo Práctico</h3>
+                <div class="schema-diagram">
+                    <div class="dimension dim-tiempo">
+                        <h4>Dim_Tiempo</h4>
+                        <ul>
+                            <li>Fecha_ID (PK)</li>
+                            <li>Fecha</li>
+                            <li>Año</li>
+                            <li>Mes</li>
+                            <li>Trimestre</li>
+                            <li>Día_Semana</li>
+                        </ul>
+                    </div>
+
+                    <div class="dimension dim-producto">
+                        <h4>Dim_Producto</h4>
+                        <ul>
+                            <li>Producto_ID (PK)</li>
+                            <li>Nombre</li>
+                            <li>Categoría</li>
+                            <li>Subcategoría</li>
+                            <li>Marca</li>
+                            <li>Precio_Lista</li>
+                        </ul>
+                    </div>
+
+                    <div class="fact-center">
+                        <h4>Fact_Ventas</h4>
+                        <ul>
+                            <li>Fecha_ID (FK)</li>
+                            <li>Producto_ID (FK)</li>
+                            <li>Cliente_ID (FK)</li>
+                            <li>Tienda_ID (FK)</li>
+                            <li>Monto_Venta</li>
+                            <li>Cantidad</li>
+                            <li>Descuento</li>
+                        </ul>
+                    </div>
+
+                    <div class="dimension dim-cliente">
+                        <h4>Dim_Cliente</h4>
+                        <ul>
+                            <li>Cliente_ID (PK)</li>
+                            <li>Nombre</li>
+                            <li>Edad</li>
+                            <li>Género</li>
+                            <li>Ciudad</li>
+                            <li>Segmento</li>
+                        </ul>
+                    </div>
+
+                    <div class="dimension dim-tienda">
+                        <h4>Dim_Tienda</h4>
+                        <ul>
+                            <li>Tienda_ID (PK)</li>
+                            <li>Nombre_Tienda</li>
+                            <li>Ciudad</li>
+                            <li>Región</li>
+                            <li>Gerente</li>
+                            <li>Tipo_Tienda</li>
+                        </ul>
+                    </div>
+
+                    <!-- Líneas de conexión -->
+                    <div class="connection-lines">
+                        <div class="line line-tiempo"></div>
+                        <div class="line line-producto"></div>
+                        <div class="line line-cliente"></div>
+                        <div class="line line-tienda"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proceso Kimball -->
+    <section id="proceso" class="section">
+        <div class="container">
+            <h2 class="section-title">¿Cómo Kimball Resuelve el Problema del Caos de Datos?</h2>
+            
+            <!-- Problema Principal -->
+            <div style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white; padding: 3rem; border-radius: 16px; margin-bottom: 4rem; text-align: center; box-shadow: 0 20px 40px rgba(239, 68, 68, 0.3);">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🚨</div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">EL PROBLEMA: Datos Desorganizados y Sin Valor</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                        <h4>Reportes Inconsistentes</h4>
+                        <p>Diferentes departamentos muestran números distintos para la misma métrica</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">⏰</div>
+                        <h4>Tiempo Perdido</h4>
+                        <p>Los analistas pasan 80% del tiempo limpiando datos en lugar de analizarlos</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💰</div>
+                        <h4>Decisiones Costosas</h4>
+                        <p>Decisiones basadas en datos incorrectos o desactualizados</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">😤</div>
+                        <h4>Frustración de Usuarios</h4>
+                        <p>Los usuarios finales no pueden crear reportes sin ayuda técnica</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solución Kimball -->
+            <div style="background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 3rem; border-radius: 16px; margin-bottom: 4rem; text-align: center; box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">✨</div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">LA SOLUCIÓN: Metodología Kimball - 4 Pasos para el Éxito</h3>
+                <p style="font-size: 1.2rem; opacity: 0.9;">Transforma el caos de datos en información valiosa y accionable</p>
+            </div>
+
+            <!-- Proceso de 4 Pasos -->
+            <div class="process-timeline">
+                <div class="timeline-item" data-step="1">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h3>🎯 PASO 1: Seleccionar el Proceso de Negocio Crítico</h3>
+                        <p><strong>Problema que resuelve:</strong> "No sabemos por dónde empezar, tenemos datos en todas partes"</p>
+                        <p><strong>Solución Kimball:</strong> Identifica el proceso de negocio más crítico y que genere más valor inmediato</p>
+                        <div class="example-box" style="background: rgba(16, 185, 129, 0.1); border-left-color: #10b981;">
+                            <strong>Ejemplo Práctico:</strong> Una tienda retail elige "Proceso de Ventas" porque es su métrica más importante y afecta directamente los ingresos
+                        </div>
+                        <div style="background: #f0fdf4; padding: 1rem; border-radius: 8px; margin-top: 1rem; border: 2px solid #10b981;">
+                            <strong>Resultado:</strong> Enfoque claro, equipo alineado, recursos optimizados
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-step="2">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h3>📏 PASO 2: Declarar la Granularidad Correcta</h3>
+                        <p><strong>Problema que resuelve:</strong> "Los reportes no coinciden porque cada uno usa diferentes niveles de detalle"</p>
+                        <p><strong>Solución Kimball:</strong> Define el nivel de detalle más bajo (granularidad) que permitirá todos los análisis futuros</p>
+                        <div class="example-box" style="background: rgba(16, 185, 129, 0.1); border-left-color: #10b981;">
+                            <strong>Ejemplo Práctico:</strong> "Una línea de venta por producto, por transacción, por día" - esto permite analizar desde el detalle más fino hasta resúmenes ejecutivos
+                        </div>
+                        <div style="background: #f0fdf4; padding: 1rem; border-radius: 8px; margin-top: 1rem; border: 2px solid #10b981;">
+                            <strong>Resultado:</strong> Consistencia en todos los reportes, flexibilidad para análisis futuros
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-step="3">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h3>🎨 PASO 3: Identificar las Dimensiones del Negocio</h3>
+                        <p><strong>Problema que resuelve:</strong> "No podemos analizar desde diferentes perspectivas porque los datos están mezclados"</p>
+                        <p><strong>Solución Kimball:</strong> Determina las perspectivas del negocio (dimensiones) que permitirán analizar los datos desde múltiples ángulos</p>
+                        <div class="example-box" style="background: rgba(16, 185, 129, 0.1); border-left-color: #10b981;">
+                            <strong>Ejemplo Práctico:</strong> Tiempo (¿cuándo?), Producto (¿qué?), Cliente (¿quién?), Tienda (¿dónde?), Promoción (¿por qué?)
+                        </div>
+                        <div style="background: #f0fdf4; padding: 1rem; border-radius: 8px; margin-top: 1rem; border: 2px solid #10b981;">
+                            <strong>Resultado:</strong> Análisis multidimensional, preguntas de negocio respondidas fácilmente
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-step="4">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h3>📊 PASO 4: Identificar los Hechos Medibles</h3>
+                        <p><strong>Problema que resuelve:</strong> "Tenemos muchos datos pero no sabemos qué métricas son importantes"</p>
+                        <p><strong>Solución Kimball:</strong> Define las métricas numéricas (hechos) que realmente importan para el negocio</p>
+                        <div class="example-box" style="background: rgba(16, 185, 129, 0.1); border-left-color: #10b981;">
+                            <strong>Ejemplo Práctico:</strong> Monto de venta, Cantidad vendida, Descuento aplicado, Costo unitario, Margen de ganancia
+                        </div>
+                        <div style="background: #f0fdf4; padding: 1rem; border-radius: 8px; margin-top: 1rem; border: 2px solid #10b981;">
+                            <strong>Resultado:</strong> KPIs claros, métricas consistentes, decisiones basadas en datos
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultado Final -->
+            <div style="background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; padding: 3rem; border-radius: 16px; text-align: center; box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem;">RESULTADO FINAL: De Caos a Clarity</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+                        <h4>Implementación Rápida</h4>
+                        <p>Data mart funcional en 6-12 semanas vs años con otros métodos</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                        <h4>Usuarios Empoderados</h4>
+                        <p>Los usuarios finales crean reportes sin ayuda técnica</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📈</div>
+                        <h4>Decisiones Inteligentes</h4>
+                        <p>Análisis confiable que impulsa el crecimiento del negocio</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💰</div>
+                        <h4>ROI Inmediato</h4>
+                        <p>Retorno de inversión visible en los primeros 3 meses</p>
+                    </div>
+                </div>
+                         </div>
+         </div>
+     </section>
+ 
+     <!-- Ciclo de Vida de Kimball -->
+     <section id="ciclo-vida" class="section" style="background: linear-gradient(135deg, #000000, #1a1a1a); color: white;">
+         <div class="container">
+             <h2 class="section-title" style="color: white;">Ciclo de Vida Completo de la Metodología Kimball</h2>
+             <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; opacity: 0.9;">Un viaje detallado desde la concepción hasta la evolución continua</p>
+             
+             <!-- Fases del Ciclo de Vida -->
+             <div class="lifecycle-phases">
+                 <!-- Fase 1: Planificación Estratégica -->
+                 <div class="phase-card" style="background: rgba(59, 130, 246, 0.1); border: 2px solid #3b82f6; border-radius: 16px; padding: 2rem; margin-bottom: 2rem;">
+                     <div class="phase-header" style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                         <div style="background: #3b82f6; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">1</div>
+                         <div>
+                             <h3 style="color: #3b82f6; margin: 0;">Fase 1: Planificación Estratégica</h3>
+                             <p style="margin: 0; opacity: 0.8;">Duración: 2-4 semanas</p>
+                         </div>
+                     </div>
+                     
+                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-bullseye"></i> Análisis de Necesidades</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Entrevistas con stakeholders clave</li>
+                                 <li>Identificación de procesos críticos</li>
+                                 <li>Análisis de fuentes de datos existentes</li>
+                                 <li>Definición de KPIs y métricas</li>
+                                 <li>Evaluación de infraestructura actual</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-users"></i> Formación del Equipo</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Data Architect (líder técnico)</li>
+                                 <li>ETL Developer (desarrollo)</li>
+                                 <li>Business Analyst (requisitos)</li>
+                                 <li>DBA (administración)</li>
+                                 <li>Project Manager (coordinación)</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-calendar-alt"></i> Planificación Temporal</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Cronograma detallado por sprints</li>
+                                 <li>Hitos y entregables definidos</li>
+                                 <li>Asignación de recursos</li>
+                                 <li>Identificación de riesgos</li>
+                                 <li>Plan de contingencia</li>
+                             </ul>
+                         </div>
+                     </div>
+                     
+                     <div style="background: rgba(59, 130, 246, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #3b82f6;">
+                         <strong>Entregables:</strong> Documento de requisitos, plan de proyecto, arquitectura inicial, cronograma detallado
+                     </div>
+                 </div>
+                 
+                 <!-- Fase 2: Diseño Dimensional -->
+                 <div class="phase-card" style="background: rgba(16, 185, 129, 0.1); border: 2px solid #10b981; border-radius: 16px; padding: 2rem; margin-bottom: 2rem;">
+                     <div class="phase-header" style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                         <div style="background: #10b981; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">2</div>
+                         <div>
+                             <h3 style="color: #10b981; margin: 0;">Fase 2: Diseño Dimensional</h3>
+                             <p style="margin: 0; opacity: 0.8;">Duración: 3-6 semanas</p>
+                         </div>
+                     </div>
+                     
+                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #34d399; margin-bottom: 1rem;"><i class="fas fa-table"></i> Modelado de Hechos</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Identificación de procesos de negocio</li>
+                                 <li>Definición de granularidad</li>
+                                 <li>Selección de métricas clave</li>
+                                 <li>Diseño de tablas de hechos</li>
+                                 <li>Optimización de rendimiento</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #34d399; margin-bottom: 1rem;"><i class="fas fa-tags"></i> Modelado de Dimensiones</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Análisis de atributos descriptivos</li>
+                                 <li>Diseño de jerarquías</li>
+                                 <li>Implementación de SCD (Slowly Changing Dimensions)</li>
+                                 <li>Optimización de consultas</li>
+                                 <li>Validación con usuarios</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #34d399; margin-bottom: 1rem;"><i class="fas fa-star"></i> Esquema Estrella</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Integración de hechos y dimensiones</li>
+                                 <li>Diseño de relaciones</li>
+                                 <li>Optimización de índices</li>
+                                 <li>Documentación del esquema</li>
+                                 <li>Revisión con stakeholders</li>
+                             </ul>
+                         </div>
+                     </div>
+                     
+                     <div style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #10b981;">
+                         <strong>Entregables:</strong> Modelo dimensional completo, esquemas de base de datos, documentación técnica, prototipos de consultas
+                     </div>
+                 </div>
+                 
+                 <!-- Fase 3: Desarrollo ETL -->
+                 <div class="phase-card" style="background: rgba(245, 158, 11, 0.1); border: 2px solid #f59e0b; border-radius: 16px; padding: 2rem; margin-bottom: 2rem;">
+                     <div class="phase-header" style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                         <div style="background: #f59e0b; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">3</div>
+                         <div>
+                             <h3 style="color: #f59e0b; margin: 0;">Fase 3: Desarrollo ETL</h3>
+                             <p style="margin: 0; opacity: 0.8;">Duración: 4-8 semanas</p>
+                         </div>
+                     </div>
+                     
+                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #fbbf24; margin-bottom: 1rem;"><i class="fas fa-download"></i> Extracción (Extract)</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Conectores a fuentes de datos</li>
+                                 <li>Extracción incremental</li>
+                                 <li>Manejo de errores de conexión</li>
+                                 <li>Logging de extracciones</li>
+                                 <li>Optimización de rendimiento</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #fbbf24; margin-bottom: 1rem;"><i class="fas fa-cogs"></i> Transformación (Transform)</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Limpieza de datos</li>
+                                 <li>Validación de reglas de negocio</li>
+                                 <li>Enriquecimiento de datos</li>
+                                 <li>Agregaciones y cálculos</li>
+                                 <li>Manejo de datos faltantes</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #fbbf24; margin-bottom: 1rem;"><i class="fas fa-upload"></i> Carga (Load)</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Carga incremental</li>
+                                 <li>Manejo de duplicados</li>
+                                 <li>Actualización de dimensiones</li>
+                                 <li>Rollback en caso de errores</li>
+                                 <li>Monitoreo de carga</li>
+                             </ul>
+                         </div>
+                     </div>
+                     
+                     <div style="background: rgba(245, 158, 11, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #f59e0b;">
+                         <strong>Entregables:</strong> Procesos ETL completos, scripts de automatización, documentación de procesos, pruebas unitarias
+                     </div>
+                 </div>
+                 
+                 <!-- Fase 4: Implementación y Testing -->
+                 <div class="phase-card" style="background: rgba(168, 85, 247, 0.1); border: 2px solid #a855f7; border-radius: 16px; padding: 2rem; margin-bottom: 2rem;">
+                     <div class="phase-header" style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                         <div style="background: #a855f7; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">4</div>
+                         <div>
+                             <h3 style="color: #a855f7; margin: 0;">Fase 4: Implementación y Testing</h3>
+                             <p style="margin: 0; opacity: 0.8;">Duración: 2-4 semanas</p>
+                         </div>
+                     </div>
+                     
+                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #c084fc; margin-bottom: 1rem;"><i class="fas fa-database"></i> Configuración de Base de Datos</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Creación de esquemas</li>
+                                 <li>Configuración de índices</li>
+                                 <li>Optimización de parámetros</li>
+                                 <li>Configuración de seguridad</li>
+                                 <li>Backup y recovery</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #c084fc; margin-bottom: 1rem;"><i class="fas fa-vial"></i> Testing Integral</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Pruebas unitarias ETL</li>
+                                 <li>Pruebas de integración</li>
+                                 <li>Pruebas de rendimiento</li>
+                                 <li>Validación de datos</li>
+                                 <li>Pruebas de usuario</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #c084fc; margin-bottom: 1rem;"><i class="fas fa-rocket"></i> Despliegue</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Migración a producción</li>
+                                 <li>Configuración de monitoreo</li>
+                                 <li>Documentación de usuario</li>
+                                 <li>Capacitación del equipo</li>
+                                 <li>Go-live planificado</li>
+                             </ul>
+                         </div>
+                     </div>
+                     
+                     <div style="background: rgba(168, 85, 247, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #a855f7;">
+                         <strong>Entregables:</strong> Data mart en producción, documentación de usuario, plan de capacitación, monitoreo configurado
+                     </div>
+                 </div>
+                 
+                 <!-- Fase 5: Operación y Mantenimiento -->
+                 <div class="phase-card" style="background: rgba(239, 68, 68, 0.1); border: 2px solid #ef4444; border-radius: 16px; padding: 2rem; margin-bottom: 2rem;">
+                     <div class="phase-header" style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                         <div style="background: #ef4444; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin-right: 1rem;">5</div>
+                         <div>
+                             <h3 style="color: #ef4444; margin: 0;">Fase 5: Operación y Mantenimiento</h3>
+                             <p style="margin: 0; opacity: 0.8;">Duración: Continua</p>
+                         </div>
+                     </div>
+                     
+                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #f87171; margin-bottom: 1rem;"><i class="fas fa-eye"></i> Monitoreo Continuo</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Monitoreo de procesos ETL</li>
+                                 <li>Alertas de rendimiento</li>
+                                 <li>Verificación de calidad de datos</li>
+                                 <li>Monitoreo de espacio en disco</li>
+                                 <li>Reportes de SLA</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #f87171; margin-bottom: 1rem;"><i class="fas fa-tools"></i> Mantenimiento Proactivo</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Optimización de consultas</li>
+                                 <li>Actualización de índices</li>
+                                 <li>Limpieza de datos históricos</li>
+                                 <li>Actualización de documentación</li>
+                                 <li>Revisión de seguridad</li>
+                             </ul>
+                         </div>
+                         
+                         <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                             <h4 style="color: #f87171; margin-bottom: 1rem;"><i class="fas fa-chart-line"></i> Evolución y Mejora</h4>
+                             <ul style="margin: 0; padding-left: 1.5rem;">
+                                 <li>Análisis de feedback de usuarios</li>
+                                 <li>Identificación de nuevas necesidades</li>
+                                 <li>Planificación de mejoras</li>
+                                 <li>Escalabilidad del sistema</li>
+                                 <li>Integración con nuevas fuentes</li>
+                             </ul>
+                         </div>
+                     </div>
+                     
+                     <div style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #ef4444;">
+                         <strong>Entregables:</strong> Sistema operativo estable, procesos de mantenimiento, plan de evolución, métricas de satisfacción
+                     </div>
+                 </div>
+             </div>
+             
+             <!-- Métricas de Éxito -->
+             <div style="background: rgba(255,255,255,0.05); padding: 3rem; border-radius: 16px; margin-top: 3rem;">
+                 <h3 style="text-align: center; color: white; margin-bottom: 2rem;">Métricas de Éxito del Ciclo de Vida</h3>
+                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                     <div style="text-align: center;">
+                         <div style="font-size: 3rem; color: #10b981; margin-bottom: 1rem;">📊</div>
+                         <h4 style="color: #10b981;">Tiempo de Entrega</h4>
+                         <p>Data mart funcional en 12-16 semanas vs 2-3 años con metodologías tradicionales</p>
+                     </div>
+                     <div style="text-align: center;">
+                         <div style="font-size: 3rem; color: #3b82f6; margin-bottom: 1rem;">💰</div>
+                         <h4 style="color: #3b82f6;">ROI</h4>
+                         <p>Retorno de inversión visible en los primeros 6 meses de operación</p>
+                     </div>
+                     <div style="text-align: center;">
+                         <div style="font-size: 3rem; color: #f59e0b; margin-bottom: 1rem;">👥</div>
+                         <h4 style="color: #f59e0b;">Adopción de Usuarios</h4>
+                         <p>80% de usuarios activos creando reportes sin ayuda técnica</p>
+                     </div>
+                     <div style="text-align: center;">
+                         <div style="font-size: 3rem; color: #a855f7; margin-bottom: 1rem;">⚡</div>
+                         <h4 style="color: #a855f7;">Performance</h4>
+                         <p>Consultas complejas ejecutándose en menos de 5 segundos</p>
+                     </div>
+                 </div>
+             </div>
+                   </div>
+      </section>
+  
+      <!-- Productos Unión Kimball -->
+    <!-- Sección CRISP-DM - Minería y Big Data -->
+    <section id="crisp-dm" class="section" style="background: linear-gradient(135deg, #0f172a, #1e293b, #064e3b); color: white;">
+        <div class="container">
+            <!-- Hero de CRISP-DM -->
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h1 style="font-size: 3.5rem; margin-bottom: 1rem; background: linear-gradient(45deg, #10b981, #34d399, #6ee7b7, #10b981); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    <i class="fas fa-cogs"></i> CRISP-DM
+                </h1>
+                <h2 style="font-size: 2rem; color: #34d399; margin-bottom: 1rem;">Minería de Datos y Big Data</h2>
+                <p style="font-size: 1.3rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">Metodología ágil e iterativa para proyectos de Data Mining, Business Intelligence y análisis de Big Data</p>
+                
+                <!-- Stats destacados -->
+                <div style="display: flex; justify-content: center; gap: 3rem; margin-top: 3rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; color: #10b981; font-weight: bold;">6</div>
+                        <div style="opacity: 0.8;">Fases Iterativas</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; color: #34d399; font-weight: bold;">2-8</div>
+                        <div style="opacity: 0.8;">Semanas por Sprint</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; color: #6ee7b7; font-weight: bold;">85%</div>
+                        <div style="opacity: 0.8;">Tasa de Éxito</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ¿Qué es CRISP-DM? -->
+            <div style="margin-bottom: 4rem;">
+                <h2 style="text-align: center; color: #34d399; margin-bottom: 3rem;">¿Qué es CRISP-DM para BI y Big Data?</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #10b981;">
+                        <i class="fas fa-sync-alt" style="color: #10b981; font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #34d399; margin-bottom: 1rem;">Metodología Ágil</h3>
+                        <p><strong>CRISP-DM</strong> (Cross-Industry Standard Process for Data Mining) adaptado para Business Intelligence con enfoque iterativo y centrado en resultados rápidos.</p>
+                    </div>
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #10b981;">
+                        <i class="fas fa-chart-bar" style="color: #10b981; font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #34d399; margin-bottom: 1rem;">Orientado a Insights</h3>
+                        <p>Prioriza la <strong>generación rápida de insights</strong> y valor para el negocio a través de análisis iterativos y dashboards funcionales.</p>
+                    </div>
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #10b981;">
+                        <i class="fas fa-rocket" style="color: #10b981; font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #34d399; margin-bottom: 1rem;">Flexibilidad</h3>
+                        <p>Proceso <strong>adaptable y flexible</strong> que se ajusta a las necesidades cambiantes del negocio y permite pivotes rápidos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Fases CRISP-DM -->
+            <div style="margin-bottom: 4rem;">
+                <h2 style="text-align: center; color: #34d399; margin-bottom: 3rem;">
+                    <i class="fas fa-cogs"></i> 6 Fases CRISP-DM para Business Intelligence
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                    <div style="background: rgba(59, 130, 246, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #3b82f6;">
+                        <h4 style="color: #60a5fa; margin-bottom: 1rem; font-size: 1.3rem;">
+                            <i class="fas fa-bullseye"></i> 1. Entendimiento del Negocio
+                        </h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Definir objetivos BI específicos</li>
+                            <li>Identificar KPIs críticos</li>
+                            <li>Mapear stakeholders y usuarios</li>
+                            <li>Establecer criterios de éxito</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #10b981;">
+                        <h4 style="color: #34d399; margin-bottom: 1rem; font-size: 1.3rem;">
+                            <i class="fas fa-database"></i> 2. Entendimiento de Datos
+                        </h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Inventario de fuentes disponibles</li>
+                            <li>Evaluación de calidad de datos</li>
+                            <li>Análisis exploratorio inicial</li>
+                            <li>Identificación de gaps de información</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #f59e0b;">
+                        <h4 style="color: #fbbf24; margin-bottom: 1rem; font-size: 1.3rem;">
+                            <i class="fas fa-tools"></i> 3. Preparación de Datos
+                        </h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Limpieza y transformación</li>
+                            <li>Integración de fuentes múltiples</li>
+                            <li>Creación de métricas calculadas</li>
+                            <li>Validación de consistencia</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(168, 85, 247, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #a855f7;">
+                        <h4 style="color: #c084fc; margin-bottom: 1rem; font-size: 1.3rem;">
+                            <i class="fas fa-chart-line"></i> 4. Modelado BI
+                        </h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Diseño de modelos analíticos</li>
+                            <li>Creación de dashboards MVP</li>
+                            <li>Desarrollo de reportes clave</li>
+                            <li>Implementación de alertas</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(220, 38, 38, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #dc2626;">
+                        <h4 style="color: #f87171; margin-bottom: 1rem; font-size: 1.3rem;">
+                            <i class="fas fa-vial"></i> 5. Evaluación
+                        </h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Testing con usuarios finales</li>
+                            <li>Validación de insights generados</li>
+                            <li>Medición de impacto en KPIs</li>
+                            <li>Feedback y refinamiento</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(99, 102, 241, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #6366f1;">
+                        <h4 style="color: #818cf8; margin-bottom: 1rem; font-size: 1.3rem;">
+                            <i class="fas fa-rocket"></i> 6. Despliegue
+                        </h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8;">
+                            <li>Lanzamiento en producción</li>
+                            <li>Capacitación de usuarios</li>
+                            <li>Monitoreo y mantenimiento</li>
+                            <li>Planificación de siguientes iteraciones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuándo usar CRISP-DM -->
+            <div style="margin-bottom: 4rem;">
+                <h2 style="text-align: center; color: #34d399; margin-bottom: 3rem;">
+                    🎯 ¿Cuándo usar CRISP-DM para BI y Big Data?
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+                    <!-- Ventajas -->
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 2.5rem; border-radius: 16px; border-left: 4px solid #10b981;">
+                        <h3 style="color: #34d399; margin-bottom: 2rem; font-size: 1.5rem;">
+                            <i class="fas fa-check-circle"></i> Ideal para:
+                        </h3>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8; margin-bottom: 2rem;">
+                            <li><strong>Proyectos exploratorios:</strong> Cuando no están claros los requisitos iniciales</li>
+                            <li><strong>Startups y equipos pequeños:</strong> Necesidad de resultados rápidos</li>
+                            <li><strong>Análisis de Big Data:</strong> Descubrimiento de patrones en grandes volúmenes</li>
+                            <li><strong>Prototipado rápido:</strong> Validación de hipótesis de negocio</li>
+                            <li><strong>Machine Learning y Analytics:</strong> Modelos predictivos</li>
+                            <li><strong>IoT y datos en tiempo real:</strong> Análisis de streams de datos</li>
+                        </ul>
+                        
+                        <h4 style="color: #34d399; margin-bottom: 1rem;">Ventajas:</h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.6;">
+                            <li>✅ Flexibilidad y adaptabilidad extrema</li>
+                            <li>✅ Enfoque en valor de negocio inmediato</li>
+                            <li>✅ Resultados rápidos (2-8 semanas)</li>
+                            <li>✅ Bajo riesgo de inversión inicial</li>
+                            <li>✅ Aprendizaje continuo y mejora</li>
+                            <li>✅ Escalabilidad en cloud y Big Data</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Desventajas -->
+                    <div style="background: rgba(239, 68, 68, 0.1); padding: 2.5rem; border-radius: 16px; border-left: 4px solid #ef4444;">
+                        <h3 style="color: #f87171; margin-bottom: 2rem; font-size: 1.5rem;">
+                            <i class="fas fa-times-circle"></i> No recomendado para:
+                        </h3>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.8; margin-bottom: 2rem;">
+                            <li><strong>Sistemas empresariales grandes:</strong> Necesidad de arquitectura robusta</li>
+                            <li><strong>Regulaciones estrictas:</strong> Industrias como banca, salud</li>
+                            <li><strong>Datos críticos de misión:</strong> Donde errores son costosos</li>
+                            <li><strong>Integración masiva:</strong> Cientos de fuentes de datos legacy</li>
+                            <li><strong>Reportería tradicional:</strong> Reportes estándares conocidos</li>
+                            <li><strong>Equipos sin experiencia:</strong> En metodologías ágiles</li>
+                        </ul>
+                        
+                        <h4 style="color: #f87171; margin-bottom: 1rem;">Desventajas:</h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.6;">
+                            <li>❌ Puede generar "deuda técnica"</li>
+                            <li>❌ Documentación menos formal</li>
+                            <li>❌ Riesgo de silos de datos</li>
+                            <li>❌ Requiere cultura ágil madura</li>
+                            <li>❌ Escalabilidad arquitectónica limitada</li>
+                            <li>❌ Menos governance y control</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CRISP-DM para Big Data y Minería -->
+            <div style="background: rgba(16, 185, 129, 0.05); padding: 3rem; border-radius: 20px; margin-bottom: 4rem;">
+                <h2 style="text-align: center; color: #34d399; margin-bottom: 3rem;">
+                    <i class="fas fa-chart-pie"></i> CRISP-DM en la Era del Big Data
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 16px; text-align: center;">
+                        <i class="fas fa-tachometer-alt" style="font-size: 3rem; color: #3b82f6; margin-bottom: 1.5rem;"></i>
+                        <h4 style="color: #60a5fa; margin-bottom: 1rem;">Dashboards Iterativos</h4>
+                        <p>Desarrollo incremental de visualizaciones basadas en feedback continuo y análisis exploratorio de Big Data</p>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 16px; text-align: center;">
+                        <i class="fas fa-search-plus" style="font-size: 3rem; color: #10b981; margin-bottom: 1.5rem;"></i>
+                        <h4 style="color: #34d399; margin-bottom: 1rem;">Analytics Exploratorio</h4>
+                        <p>Descubrimiento de insights no evidentes en grandes volúmenes de datos usando técnicas de minería</p>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 16px; text-align: center;">
+                        <i class="fas fa-brain" style="font-size: 3rem; color: #f59e0b; margin-bottom: 1.5rem;"></i>
+                        <h4 style="color: #fbbf24; margin-bottom: 1rem;">Machine Learning</h4>
+                        <p>Integración de modelos predictivos y algoritmos ML en reportes y alertas de negocio automatizadas</p>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 16px; text-align: center;">
+                        <i class="fas fa-cloud" style="color: #a855f7; font-size: 3rem; margin-bottom: 1.5rem;"></i>
+                        <h4 style="color: #c084fc; margin-bottom: 1rem;">Cloud & Escalabilidad</h4>
+                        <p>Aprovechamiento de infraestructura cloud para procesamiento de Big Data y análisis distribuido</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tecnologías y Herramientas -->
+            <div style="margin-bottom: 4rem;">
+                <h2 style="text-align: center; color: #34d399; margin-bottom: 3rem;">
+                    <i class="fas fa-tools"></i> Stack Tecnológico CRISP-DM
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="background: rgba(59, 130, 246, 0.1); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <i class="fas fa-database" style="color: #3b82f6; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #60a5fa;">Big Data</h4>
+                        <p style="font-size: 0.9rem;">Hadoop, Spark, Kafka, NoSQL, Data Lakes</p>
+                    </div>
+                    
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <i class="fas fa-chart-line" style="color: #10b981; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #34d399;">Analytics</h4>
+                        <p style="font-size: 0.9rem;">Python, R, Jupyter, Pandas, Scikit-learn</p>
+                    </div>
+                    
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <i class="fas fa-eye" style="color: #f59e0b; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #fbbf24;">Visualización</h4>
+                        <p style="font-size: 0.9rem;">Tableau, Power BI, D3.js, Plotly</p>
+                    </div>
+                    
+                    <div style="background: rgba(168, 85, 247, 0.1); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <i class="fas fa-cloud" style="color: #a855f7; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #c084fc;">Cloud</h4>
+                        <p style="font-size: 0.9rem;">AWS, Azure, GCP, Databricks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Metodología Inmon -->
+    <section id="inmon" class="section" style="background: linear-gradient(135deg, #0f172a, #1e293b, #92400e); color: white;">
+        <div class="container">
+            <!-- Hero de Inmon -->
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h1 style="font-size: 3.5rem; margin-bottom: 1rem; background: linear-gradient(45deg, #f59e0b, #d97706, #b45309, #f59e0b); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    <i class="fas fa-building"></i> Metodología Inmon
+                </h1>
+                <h2 style="font-size: 2rem; color: #fbbf24; margin-bottom: 1rem;">Enfoque Empresarial Top-Down</h2>
+                <p style="font-size: 1.3rem; opacity: 0.9; max-width: 800px; margin: 0 auto;">
+                    La metodología más robusta y escalable para Data Warehousing empresarial
+                </p>
+                
+                <!-- Estadísticas de Inmon -->
+                <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; flex-wrap: wrap;">
+                    <div style="background: rgba(245, 158, 11, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(245, 158, 11, 0.3); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 2.5rem; color: #f59e0b; margin-bottom: 0.5rem;"><i class="fas fa-shield-alt"></i></div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">Top-Down</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Arquitectura Sólida</div>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(245, 158, 11, 0.3); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 2.5rem; color: #f59e0b; margin-bottom: 0.5rem;"><i class="fas fa-industry"></i></div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">3NF</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Normalización</div>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(245, 158, 11, 0.3); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 2.5rem; color: #f59e0b; margin-bottom: 0.5rem;"><i class="fas fa-database"></i></div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">95%</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Integridad Datos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filosofía Inmon -->
+            <div style="margin-bottom: 4rem;">
+                <h2 style="text-align: center; color: #fbbf24; margin-bottom: 3rem; font-size: 2.5rem;">
+                    <i class="fas fa-lightbulb"></i> Filosofía Inmon
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #f59e0b;">
+                        <i class="fas fa-building" style="color: #f59e0b; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #fbbf24; margin-bottom: 1rem;">Enfoque Top-Down</h3>
+                        <p>Comienza con un modelo empresarial completo y normalizado, creando un data warehouse centralizado que garantiza la consistencia en toda la organización.</p>
+                    </div>
+                    
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #f59e0b;">
+                        <i class="fas fa-shield-alt" style="color: #f59e0b; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #fbbf24; margin-bottom: 1rem;">Integridad de Datos</h3>
+                        <p>Prioriza la consistencia y elimina redundancias a través de normalización empresarial, asegurando una fuente única de verdad.</p>
+                    </div>
+                    
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #f59e0b;">
+                        <i class="fas fa-cogs" style="color: #f59e0b; font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <h3 style="color: #fbbf24; margin-bottom: 1rem;">Arquitectura Robusta</h3>
+                        <p>Diseño escalable ideal para organizaciones grandes con regulaciones estrictas y necesidades de compliance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso Inmon -->
+            <div style="margin-bottom: 4rem;">
+                <h2 style="text-align: center; color: #fbbf24; margin-bottom: 3rem; font-size: 2.5rem;">
+                    <i class="fas fa-route"></i> Proceso Metodología Inmon
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                    <!-- Fase 1 -->
+                    <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.1)); padding: 2rem; border-radius: 16px; border: 1px solid rgba(245, 158, 11, 0.3); text-align: center;">
+                        <div style="background: #f59e0b; color: black; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold; font-size: 1.2rem;">1</div>
+                        <h3 style="color: #fbbf24; margin-bottom: 1rem;">Modelado Empresarial</h3>
+                        <p style="font-size: 0.9rem;">Análisis completo de la empresa y creación del modelo de datos empresarial normalizado (3NF).</p>
+                    </div>
+                    
+                    <!-- Fase 2 -->
+                    <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.1)); padding: 2rem; border-radius: 16px; border: 1px solid rgba(245, 158, 11, 0.3); text-align: center;">
+                        <div style="background: #f59e0b; color: black; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold; font-size: 1.2rem;">2</div>
+                        <h3 style="color: #fbbf24; margin-bottom: 1rem;">Data Warehouse Central</h3>
+                        <p style="font-size: 0.9rem;">Construcción del data warehouse empresarial centralizado con arquitectura escalable.</p>
+                    </div>
+                    
+                    <!-- Fase 3 -->
+                    <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.1)); padding: 2rem; border-radius: 16px; border: 1px solid rgba(245, 158, 11, 0.3); text-align: center;">
+                        <div style="background: #f59e0b; color: black; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold; font-size: 1.2rem;">3</div>
+                        <h3 style="color: #fbbf24; margin-bottom: 1rem;">Data Marts Dependientes</h3>
+                        <p style="font-size: 0.9rem;">Creación de data marts departamentales que se alimentan del data warehouse central.</p>
+                    </div>
+                    
+                    <!-- Fase 4 -->
+                    <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.1)); padding: 2rem; border-radius: 16px; border: 1px solid rgba(245, 158, 11, 0.3); text-align: center;">
+                        <div style="background: #f59e0b; color: black; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold; font-size: 1.2rem;">4</div>
+                        <h3 style="color: #fbbf24; margin-bottom: 1rem;">Aplicaciones BI</h3>
+                        <p style="font-size: 0.9rem;">Desarrollo de aplicaciones de Business Intelligence sobre la arquitectura establecida.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventajas vs Desventajas -->
+            <div style="margin-bottom: 4rem;">
+                <h2 style="text-align: center; color: #fbbf24; margin-bottom: 3rem; font-size: 2.5rem;">
+                    <i class="fas fa-balance-scale"></i> Ventajas vs Desventajas
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <!-- Ventajas -->
+                    <div style="background: rgba(34, 197, 94, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #22c55e;">
+                        <h3 style="color: #22c55e; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-check-circle"></i> Ventajas
+                        </h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <i class="fas fa-check" style="color: #22c55e; margin-top: 0.2rem;"></i>
+                                <span><strong>Integridad máxima:</strong> Eliminación total de redundancias</span>
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <i class="fas fa-check" style="color: #22c55e; margin-top: 0.2rem;"></i>
+                                <span><strong>Escalabilidad:</strong> Arquitectura sólida para grandes volúmenes</span>
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <i class="fas fa-check" style="color: #22c55e; margin-top: 0.2rem;"></i>
+                                <span><strong>Compliance:</strong> Ideal para regulaciones estrictas</span>
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <i class="fas fa-check" style="color: #22c55e; margin-top: 0.2rem;"></i>
+                                <span><strong>Consistencia:</strong> Fuente única de verdad empresarial</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Desventajas -->
+                    <div style="background: rgba(239, 68, 68, 0.1); padding: 2rem; border-radius: 16px; border-left: 4px solid #ef4444;">
+                        <h3 style="color: #ef4444; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-times-circle"></i> Desventajas
+                        </h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <i class="fas fa-times" style="color: #ef4444; margin-top: 0.2rem;"></i>
+                                <span><strong>Tiempo de implementación:</strong> Proyectos de 1-3 años</span>
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <i class="fas fa-times" style="color: #ef4444; margin-top: 0.2rem;"></i>
+                                <span><strong>Costo elevado:</strong> Inversión inicial muy alta</span>
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <i class="fas fa-times" style="color: #ef4444; margin-top: 0.2rem;"></i>
+                                <span><strong>Complejidad técnica:</strong> Requiere expertos especializados</span>
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <i class="fas fa-times" style="color: #ef4444; margin-top: 0.2rem;"></i>
+                                <span><strong>Rigidez:</strong> Difícil de modificar una vez implementado</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuándo usar Inmon -->
+            <div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.05)); padding: 3rem; border-radius: 20px; text-align: center;">
+                <h2 style="color: #fbbf24; margin-bottom: 2rem; font-size: 2.2rem;">
+                    <i class="fas fa-bullseye"></i> ¿Cuándo usar Metodología Inmon?
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 1.5rem; border-radius: 12px;">
+                        <i class="fas fa-building" style="color: #f59e0b; font-size: 1.8rem; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #fbbf24; margin-bottom: 0.5rem;">Empresas Grandes</h4>
+                        <p style="font-size: 0.9rem;">Organizaciones con +1000 empleados y múltiples departamentos</p>
+                    </div>
+                    
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 1.5rem; border-radius: 12px;">
+                        <i class="fas fa-gavel" style="color: #f59e0b; font-size: 1.8rem; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #fbbf24; margin-bottom: 0.5rem;">Regulaciones Estrictas</h4>
+                        <p style="font-size: 0.9rem;">Banca, seguros, salud con requisitos de compliance</p>
+                    </div>
+                    
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 1.5rem; border-radius: 12px;">
+                        <i class="fas fa-database" style="color: #f59e0b; font-size: 1.8rem; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #fbbf24; margin-bottom: 0.5rem;">Datos Críticos</h4>
+                        <p style="font-size: 0.9rem;">Información misión-crítica donde errores son costosos</p>
+                    </div>
+                    
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 1.5rem; border-radius: 12px;">
+                        <i class="fas fa-infinity" style="color: #f59e0b; font-size: 1.8rem; margin-bottom: 1rem;"></i>
+                        <h4 style="color: #fbbf24; margin-bottom: 0.5rem;">Visión a Largo Plazo</h4>
+                        <p style="font-size: 0.9rem;">Proyectos con horizonte de 5-10 años de evolución</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+      <section id="productos-union" class="section">
+          <div class="container">
+              <h2 class="section-title">Implementación Kimball: Productos Unión - Universidad Peruana Unión</h2>
+              <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; color: #666;">Caso de Estudio Real: Sistema de Business Intelligence para la Gestión Integral de Productos Alimentarios</p>
+              
+              <!-- Contexto de la Universidad -->
+              <div style="background: linear-gradient(135deg, #1e40af, #3b82f6); color: white; padding: 3rem; border-radius: 20px; margin-bottom: 3rem;">
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: center;">
+                      <div>
+                          <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center;">
+                              <i class="fas fa-university" style="font-size: 2rem; margin-right: 1rem; color: #fbbf24;"></i>
+                              Universidad Peruana Unión
+                          </h3>
+                          <ul style="list-style: none; padding: 0;">
+                              <li style="margin-bottom: 0.8rem;"><i class="fas fa-map-marker-alt" style="color: #10b981; margin-right: 0.5rem;"></i> <strong>8 Sedes</strong> a nivel nacional</li>
+                              <li style="margin-bottom: 0.8rem;"><i class="fas fa-users" style="color: #10b981; margin-right: 0.5rem;"></i> <strong>25,000+</strong> estudiantes</li>
+                              <li style="margin-bottom: 0.8rem;"><i class="fas fa-building" style="color: #10b981; margin-right: 0.5rem;"></i> <strong>Productos Unión:</strong> División alimentaria</li>
+                              <li style="margin-bottom: 0.8rem;"><i class="fas fa-chart-line" style="color: #10b981; margin-right: 0.5rem;"></i> <strong>Necesidad:</strong> BI centralizado</li>
+                          </ul>
+                      </div>
+                      <div style="text-align: center;">
+                          <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px;">
+                              <i class="fas fa-database" style="font-size: 4rem; color: #fbbf24; margin-bottom: 1rem;"></i>
+                              <h4 style="margin: 0;">Data Warehouse Kimball</h4>
+                              <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Integración de todas las sedes</p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+              <!-- Arquitectura Nacional -->
+              <div style="margin-bottom: 4rem;">
+                  <h3 style="text-align: center; margin-bottom: 2rem; color: #1e40af;">🏗️ Arquitectura Nacional Kimball para Productos Unión</h3>
+                  
+                  <div style="background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 2rem;">
+                      <!-- Nivel Nacional -->
+                      <div style="text-align: center; margin-bottom: 3rem;">
+                          <div style="background: linear-gradient(135deg, #059669, #10b981); color: white; padding: 1.5rem; border-radius: 12px; display: inline-block; margin-bottom: 1rem;">
+                              <i class="fas fa-flag-usa" style="font-size: 2rem; margin-right: 1rem;"></i>
+                              <strong style="font-size: 1.5rem;">NIVEL NACIONAL - Data Warehouse Central</strong>
+                          </div>
+                          <p style="color: #475569; margin: 0;">Consolidación de todas las sedes mediante metodología Kimball</p>
+                      </div>
+                      
+                      <!-- Sedes Regionales -->
+                      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                          <div style="background: white; border: 2px solid #3b82f6; border-radius: 12px; padding: 1.5rem;">
+                              <h4 style="color: #1e40af; margin-bottom: 1rem;">
+                                  <i class="fas fa-map-marker-alt" style="color: #ef4444;"></i> Lima (Sede Principal)
+                              </h4>
+                              <ul style="margin: 0; padding-left: 1.5rem; color: #475569;">
+                                  <li>🏭 Planta de producción principal</li>
+                                  <li>📊 Data Mart de Producción</li>
+                                  <li>💰 Data Mart Financiero</li>
+                                  <li>🚚 Data Mart Logística</li>
+                              </ul>
+                          </div>
+                          
+                          <div style="background: white; border: 2px solid #10b981; border-radius: 12px; padding: 1.5rem;">
+                              <h4 style="color: #059669; margin-bottom: 1rem;">
+                                  <i class="fas fa-map-marker-alt" style="color: #ef4444;"></i> Arequipa
+                              </h4>
+                              <ul style="margin: 0; padding-left: 1.5rem; color: #475569;">
+                                  <li>🥛 Productos lácteos regionales</li>
+                                  <li>📈 Data Mart Ventas Sur</li>
+                                  <li>👥 Data Mart Clientes</li>
+                                  <li>📦 Inventario regional</li>
+                              </ul>
+                          </div>
+                          
+                          <div style="background: white; border: 2px solid #f59e0b; border-radius: 12px; padding: 1.5rem;">
+                              <h4 style="color: #d97706; margin-bottom: 1rem;">
+                                  <i class="fas fa-map-marker-alt" style="color: #ef4444;"></i> Trujillo
+                              </h4>
+                              <ul style="margin: 0; padding-left: 1.5rem; color: #475569;">
+                                  <li>🌾 Productos de costa norte</li>
+                                  <li>📊 Data Mart Ventas Norte</li>
+                                  <li>🚛 Distribución regional</li>
+                                  <li>💹 Análisis de mercado</li>
+                              </ul>
+                          </div>
+                          
+                          <div style="background: white; border: 2px solid #a855f7; border-radius: 12px; padding: 1.5rem;">
+                              <h4 style="color: #7c3aed; margin-bottom: 1rem;">
+                                  <i class="fas fa-map-marker-alt" style="color: #ef4444;"></i> Cusco
+                              </h4>
+                              <ul style="margin: 0; padding-left: 1.5rem; color: #475569;">
+                                  <li>🏔️ Productos andinos</li>
+                                  <li>🎯 Data Mart Turismo</li>
+                                  <li>🌿 Productos orgánicos</li>
+                                  <li>📋 Trazabilidad regional</li>
+                              </ul>
+                          </div>
+                      </div>
+                      
+                      <!-- Flujo de Datos -->
+                      <div style="background: linear-gradient(to right, #ddd6fe, #c7d2fe, #bfdbfe); padding: 1rem; border-radius: 8px; text-align: center;">
+                          <strong style="color: #1e40af;">Flujo ETL:</strong>
+                          <span style="color: #059669;">Sedes Regionales</span> 
+                          <i class="fas fa-arrow-right" style="margin: 0 0.5rem; color: #f59e0b;"></i>
+                          <span style="color: #7c3aed;">Staging Area</span>
+                          <i class="fas fa-arrow-right" style="margin: 0 0.5rem; color: #f59e0b;"></i>
+                          <span style="color: #dc2626;">Data Warehouse Nacional</span>
+                      </div>
+                  </div>
+              </div>
+              
+              <!-- Modelo Dimensional Productos Unión -->
+              <div style="margin-bottom: 4rem;">
+                  <h3 style="text-align: center; margin-bottom: 2rem; color: #1e40af;">⭐ Modelo Dimensional - Productos Unión</h3>
+                  
+                  <div style="background: #f1f5f9; border-radius: 16px; padding: 3rem; position: relative;">
+                      <!-- Tabla de Hechos Central -->
+                      <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #dc2626, #ef4444); color: white; padding: 2rem; border-radius: 12px; text-align: center; z-index: 10; box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);">
+                          <h4 style="margin: 0 0 1rem 0; font-size: 1.2rem;">📊 HECHOS_VENTAS_PRODUCTOS</h4>
+                          <div style="font-size: 0.9rem; line-height: 1.4;">
+                              <div><strong>Métricas:</strong></div>
+                              <div>• cantidad_vendida</div>
+                              <div>• monto_total</div>
+                              <div>• costo_produccion</div>
+                              <div>• ganancia_neta</div>
+                              <div>• descuentos</div>
+                          </div>
+                      </div>
+                      
+                      <!-- Dimensiones -->
+                      <div style="display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2rem; height: 400px;">
+                          <!-- Dimensión Tiempo -->
+                          <div style="background: linear-gradient(135deg, #059669, #10b981); color: white; padding: 1.5rem; border-radius: 12px; display: flex; flex-direction: column; justify-content: center;">
+                              <h4 style="margin: 0 0 1rem 0; text-align: center;"><i class="fas fa-calendar"></i> DIM_TIEMPO</h4>
+                              <div style="font-size: 0.9rem; line-height: 1.3;">
+                                  <div>• fecha_completa</div>
+                                  <div>• año, mes, día</div>
+                                  <div>• trimestre</div>
+                                  <div>• semana_academica</div>
+                                  <div>• es_periodo_examenes</div>
+                              </div>
+                          </div>
+                          
+                          <!-- Dimensión Producto -->
+                          <div style="background: linear-gradient(135deg, #7c3aed, #a855f7); color: white; padding: 1.5rem; border-radius: 12px; display: flex; flex-direction: column; justify-content: center;">
+                              <h4 style="margin: 0 0 1rem 0; text-align: center;"><i class="fas fa-box"></i> DIM_PRODUCTO</h4>
+                              <div style="font-size: 0.9rem; line-height: 1.3;">
+                                  <div>• codigo_producto</div>
+                                  <div>• nombre_producto</div>
+                                  <div>• categoria (lácteos, panadería)</div>
+                                  <div>• subcategoria</div>
+                                  <div>• precio_unitario</div>
+                              </div>
+                          </div>
+                          
+                          <!-- Dimensión Sede -->
+                          <div style="background: linear-gradient(135deg, #d97706, #f59e0b); color: white; padding: 1.5rem; border-radius: 12px; display: flex; flex-direction: column; justify-content: center;">
+                              <h4 style="margin: 0 0 1rem 0; text-align: center;"><i class="fas fa-university"></i> DIM_SEDE</h4>
+                              <div style="font-size: 0.9rem; line-height: 1.3;">
+                                  <div>• codigo_sede</div>
+                                  <div>• nombre_sede</div>
+                                  <div>• region</div>
+                                  <div>• tipo_sede</div>
+                                  <div>• num_estudiantes</div>
+                              </div>
+                          </div>
+                          
+                          <!-- Dimensión Cliente -->
+                          <div style="background: linear-gradient(135deg, #1e40af, #3b82f6); color: white; padding: 1.5rem; border-radius: 12px; display: flex; flex-direction: column; justify-content: center;">
+                              <h4 style="margin: 0 0 1rem 0; text-align: center;"><i class="fas fa-users"></i> DIM_CLIENTE</h4>
+                              <div style="font-size: 0.9rem; line-height: 1.3;">
+                                  <div>• codigo_cliente</div>
+                                  <div>• tipo (estudiante, docente, público)</div>
+                                  <div>• facultad</div>
+                                  <div>• nivel_estudios</div>
+                                  <div>• descuento_aplicable</div>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <!-- Líneas de conexión -->
+                      <div style="position: absolute; top: 25%; left: 50%; width: 2px; height: 20%; background: #1e40af; transform: translateX(-50%);"></div>
+                      <div style="position: absolute; bottom: 25%; left: 50%; width: 2px; height: 20%; background: #1e40af; transform: translateX(-50%);"></div>
+                      <div style="position: absolute; top: 50%; left: 25%; width: 20%; height: 2px; background: #1e40af; transform: translateY(-50%);"></div>
+                      <div style="position: absolute; top: 50%; right: 25%; width: 20%; height: 2px; background: #1e40af; transform: translateY(-50%);"></div>
+                  </div>
+              </div>
+              
+              <!-- KPIs y Dashboards -->
+              <div style="margin-bottom: 4rem;">
+                  <h3 style="text-align: center; margin-bottom: 2rem; color: #1e40af;">📈 KPIs y Dashboards Estratégicos</h3>
+                  
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                      <!-- Dashboard Nacional -->
+                      <div style="background: linear-gradient(135deg, #1e40af, #3b82f6); color: white; padding: 2rem; border-radius: 16px;">
+                          <h4 style="margin-bottom: 1.5rem; text-align: center;">
+                              <i class="fas fa-chart-pie" style="font-size: 1.5rem; margin-right: 0.5rem;"></i>
+                              Dashboard Nacional
+                          </h4>
+                          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">📊</div>
+                                  <div style="font-size: 0.9rem;">Ventas Totales</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">S/ 2.5M</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                                  <div style="font-size: 0.9rem;">Margen Utilidad</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">35%</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏆</div>
+                                  <div style="font-size: 0.9rem;">Producto Top</div>
+                                  <div style="font-size: 1rem; font-weight: bold;">Yogurt UPeU</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">📍</div>
+                                  <div style="font-size: 0.9rem;">Sede Líder</div>
+                                  <div style="font-size: 1rem; font-weight: bold;">Lima</div>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <!-- Dashboard Operacional -->
+                      <div style="background: linear-gradient(135deg, #059669, #10b981); color: white; padding: 2rem; border-radius: 16px;">
+                          <h4 style="margin-bottom: 1.5rem; text-align: center;">
+                              <i class="fas fa-cogs" style="font-size: 1.5rem; margin-right: 0.5rem;"></i>
+                              Dashboard Operacional
+                          </h4>
+                          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚡</div>
+                                  <div style="font-size: 0.9rem;">Rotación Inventario</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">12x/año</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎓</div>
+                                  <div style="font-size: 0.9rem;">Satisfacción Estudiantes</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">92%</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚚</div>
+                                  <div style="font-size: 0.9rem;">Tiempo Entrega</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">24h</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">💡</div>
+                                  <div style="font-size: 0.9rem;">Innovación</div>
+                                  <div style="font-size: 1rem; font-weight: bold;">5 productos/año</div>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <!-- Dashboard Académico -->
+                      <div style="background: linear-gradient(135deg, #d97706, #f59e0b); color: white; padding: 2rem; border-radius: 16px;">
+                          <h4 style="margin-bottom: 1.5rem; text-align: center;">
+                              <i class="fas fa-graduation-cap" style="font-size: 1.5rem; margin-right: 0.5rem;"></i>
+                              Integración Académica
+                          </h4>
+                          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">👨‍🎓</div>
+                                  <div style="font-size: 0.9rem;">Estudiantes Involucrados</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">850</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔬</div>
+                                  <div style="font-size: 0.9rem;">Proyectos I+D</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">15</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">💼</div>
+                                  <div style="font-size: 0.9rem;">Prácticas Profesionales</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">120</div>
+                              </div>
+                              <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                                  <div style="font-size: 2rem; margin-bottom: 0.5rem;">📚</div>
+                                  <div style="font-size: 0.9rem;">Tesis Relacionadas</div>
+                                  <div style="font-size: 1.5rem; font-weight: bold;">25</div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+              <!-- Beneficios Específicos -->
+              <div style="background: linear-gradient(135deg, #f8fafc, #e2e8f0); padding: 3rem; border-radius: 20px;">
+                  <h3 style="text-align: center; margin-bottom: 2rem; color: #1e40af;">🎯 Beneficios Específicos para UPeU</h3>
+                  
+                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                      <div style="background: white; padding: 2rem; border-radius: 12px; border-left: 4px solid #10b981;">
+                          <h4 style="color: #059669; margin-bottom: 1rem;">
+                              <i class="fas fa-chart-line"></i> Optimización de Recursos
+                          </h4>
+                          <ul style="margin: 0; padding-left: 1.5rem; color: #475569;">
+                              <li>Reducción de 30% en desperdicios</li>
+                              <li>Optimización de inventarios por sede</li>
+                              <li>Planificación de producción basada en datos</li>
+                              <li>Identificación de productos de alta rotación</li>
+                          </ul>
+                      </div>
+                      
+                      <div style="background: white; padding: 2rem; border-radius: 12px; border-left: 4px solid #3b82f6;">
+                          <h4 style="color: #1e40af; margin-bottom: 1rem;">
+                              <i class="fas fa-users"></i> Mejora en Experiencia Estudiantil
+                          </h4>
+                          <ul style="margin: 0; padding-left: 1.5rem; color: #475569;">
+                              <li>Productos personalizados por sede</li>
+                              <li>Horarios optimizados de disponibilidad</li>
+                              <li>Precios estudiantiles competitivos</li>
+                              <li>Feedback continuo de satisfacción</li>
+                          </ul>
+                      </div>
+                      
+                      <div style="background: white; padding: 2rem; border-radius: 12px; border-left: 4px solid #f59e0b;">
+                          <h4 style="color: #d97706; margin-bottom: 1rem;">
+                              <i class="fas fa-graduation-cap"></i> Integración Académica
+                          </h4>
+                          <ul style="margin: 0; padding-left: 1.5rem; color: #475569;">
+                              <li>Datos reales para investigación</li>
+                              <li>Laboratorio viviente para estudiantes</li>
+                              <li>Desarrollo de competencias en BI</li>
+                              <li>Proyectos de innovación alimentaria</li>
+                          </ul>
+                      </div>
+                      
+                      <div style="background: white; padding: 2rem; border-radius: 12px; border-left: 4px solid #dc2626;">
+                          <h4 style="color: #dc2626; margin-bottom: 1rem;">
+                              <i class="fas fa-shield-alt"></i> Trazabilidad y Calidad
+                          </h4>
+                          <ul style="margin: 0; padding-left: 1.5rem; color: #475569;">
+                              <li>Seguimiento completo de la cadena</li>
+                              <li>Alertas automáticas de calidad</li>
+                              <li>Cumplimiento normativo automático</li>
+                              <li>Histórico completo de productos</li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+  
+      <!-- Ejemplos Prácticos -->
+    <section id="ejemplos" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Ejemplos Prácticos</h2>
+            
+            <div class="examples-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="retail">E-commerce</button>
+                    <button class="tab-btn" data-tab="banco">Bancario</button>
+                    <button class="tab-btn" data-tab="hospital">Hospitalario</button>
+                </div>
+
+                <!-- Ejemplo E-commerce -->
+                <div class="tab-content active" id="retail">
+                    <h3>Sistema de E-commerce</h3>
+                    <div class="example-scenario">
+                        <div class="scenario-card">
+                            <h4>Proceso de Negocio</h4>
+                            <p>Análisis de ventas online para optimizar inventario y marketing</p>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Granularidad</h4>
+                            <p>Una línea de pedido por producto, por transacción, por día</p>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Dimensiones Clave</h4>
+                            <ul>
+                                <li>Tiempo (fecha, hora, estación)</li>
+                                <li>Producto (categoría, marca, precio)</li>
+                                <li>Cliente (demografía, segmento)</li>
+                                <li>Geografía (país, ciudad, zona)</li>
+                                <li>Canal (web, móvil, marketplace)</li>
+                            </ul>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Métricas (Hechos)</h4>
+                            <ul>
+                                <li>Ingresos por venta</li>
+                                <li>Cantidad vendida</li>
+                                <li>Costo del producto</li>
+                                <li>Descuentos aplicados</li>
+                                <li>Tiempo de entrega</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="query-example">
+                        <h4>Consulta de Negocio Típica:</h4>
+                        <div class="query-box">
+                            <code>
+                                "¿Cuáles fueron las ventas totales por categoría de producto<br>
+                                en el último trimestre, segmentadas por región y canal de venta?"
+                            </code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejemplo Bancario -->
+                <div class="tab-content" id="banco">
+                    <h3>Sistema Bancario</h3>
+                    <div class="example-scenario">
+                        <div class="scenario-card">
+                            <h4>Proceso de Negocio</h4>
+                            <p>Análisis de transacciones para detectar patrones y riesgos</p>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Granularidad</h4>
+                            <p>Una transacción por cuenta, por día, por tipo de operación</p>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Dimensiones Clave</h4>
+                            <ul>
+                                <li>Tiempo (fecha, hora, día laboral)</li>
+                                <li>Cliente (edad, ingresos, riesgo)</li>
+                                <li>Cuenta (tipo, saldo, antigüedad)</li>
+                                <li>Sucursal (ubicación, tipo)</li>
+                                <li>Tipo_Transacción (depósito, retiro, transferencia)</li>
+                            </ul>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Métricas (Hechos)</h4>
+                            <ul>
+                                <li>Monto de transacción</li>
+                                <li>Comisiones generadas</li>
+                                <li>Saldo antes/después</li>
+                                <li>Número de transacciones</li>
+                                <li>Score de riesgo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejemplo Hospitalario -->
+                <div class="tab-content" id="hospital">
+                    <h3>Sistema Hospitalario</h3>
+                    <div class="example-scenario">
+                        <div class="scenario-card">
+                            <h4>Proceso de Negocio</h4>
+                            <p>Análisis de atención médica para mejorar calidad y eficiencia</p>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Granularidad</h4>
+                            <p>Una consulta médica por paciente, por médico, por día</p>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Dimensiones Clave</h4>
+                            <ul>
+                                <li>Tiempo (fecha, turno, estación)</li>
+                                <li>Paciente (edad, género, seguro)</li>
+                                <li>Médico (especialidad, experiencia)</li>
+                                <li>Departamento (urgencias, cirugía, consulta)</li>
+                                <li>Diagnóstico (CIE-10, gravedad)</li>
+                            </ul>
+                        </div>
+                        <div class="scenario-card">
+                            <h4>Métricas (Hechos)</h4>
+                            <ul>
+                                <li>Duración de consulta</li>
+                                <li>Costo de tratamiento</li>
+                                <li>Tiempo de espera</li>
+                                <li>Satisfacción del paciente</li>
+                                <li>Tasa de readmisión</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparación Detallada -->
+    <section id="comparacion" class="section">
+        <div class="container">
+            <h2 class="section-title">Comparación Detallada: Kimball vs Inmon</h2>
+            
+            <!-- Introducción a Inmon -->
+            <div class="inmon-intro">
+                <div class="methodology-card inmon-card">
+                    <div class="method-header">
+                        <i class="fas fa-building"></i>
+                        <h3>Metodología Inmon</h3>
+                        <span class="method-tag">Top-Down</span>
+                    </div>
+                    <p>Desarrollada por <strong>Bill Inmon</strong>, el "padre del Data Warehouse". Enfoque empresarial que comienza con un modelo de datos normalizado y centralizado.</p>
+                    <div class="method-principles">
+                        <h4>Principios Clave:</h4>
+                        <ul>
+                            <li><strong>Orientado al Sujeto:</strong> Organizado por áreas temáticas</li>
+                            <li><strong>Integrado:</strong> Datos consistentes de múltiples fuentes</li>
+                            <li><strong>Variante en el Tiempo:</strong> Mantiene histórico de cambios</li>
+                            <li><strong>No Volátil:</strong> Datos estables una vez cargados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="methodology-card kimball-card">
+                    <div class="method-header">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Metodología Kimball</h3>
+                        <span class="method-tag">Bottom-Up</span>
+                    </div>
+                    <p>Desarrollada por <strong>Ralph Kimball</strong>. Enfoque dimensional que prioriza la usabilidad y entrega rápida de valor al negocio.</p>
+                    <div class="method-principles">
+                        <h4>Principios Clave:</h4>
+                        <ul>
+                            <li><strong>Orientado al Proceso:</strong> Enfocado en procesos de negocio</li>
+                            <li><strong>Dimensional:</strong> Esquemas estrella para facilitar consultas</li>
+                            <li><strong>Iterativo:</strong> Desarrollo incremental por data marts</li>
+                            <li><strong>Centrado en el Usuario:</strong> Diseño intuitivo para analistas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arquitecturas Comparativas -->
+            <div class="architecture-comparison">
+                <h3>Arquitecturas Comparativas</h3>
+                <div class="arch-diagrams">
+                    <div class="arch-diagram kimball-arch">
+                        <h4><i class="fas fa-layer-group"></i> Arquitectura Kimball</h4>
+                        <div class="arch-flow">
+                            <div class="arch-step">
+                                <i class="fas fa-database"></i>
+                                <span>Fuentes de Datos</span>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-step">
+                                <i class="fas fa-cogs"></i>
+                                <span>ETL por Data Mart</span>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-step">
+                                <i class="fas fa-star"></i>
+                                <span>Data Marts (Estrella)</span>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-step">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reportes & BI</span>
+                            </div>
+                        </div>
+                        <div class="arch-benefits">
+                            <p><strong>Ventajas:</strong> Implementación rápida, fácil mantenimiento, alta performance en consultas</p>
+                        </div>
+                    </div>
+
+                    <div class="arch-diagram inmon-arch">
+                        <h4><i class="fas fa-sitemap"></i> Arquitectura Inmon</h4>
+                        <div class="arch-flow">
+                            <div class="arch-step">
+                                <i class="fas fa-database"></i>
+                                <span>Fuentes de Datos</span>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-step">
+                                <i class="fas fa-cogs"></i>
+                                <span>ETL Global</span>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-step">
+                                <i class="fas fa-warehouse"></i>
+                                <span>DW Normalizado (3NF)</span>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-step">
+                                <i class="fas fa-cubes"></i>
+                                <span>Data Marts</span>
+                            </div>
+                            <div class="arch-arrow">→</div>
+                            <div class="arch-step">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reportes & BI</span>
+                            </div>
+                        </div>
+                        <div class="arch-benefits">
+                            <p><strong>Ventajas:</strong> Integridad de datos, flexibilidad estructural, escalabilidad empresarial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Comparación Detallada -->
+            <div class="detailed-comparison">
+                <h3>Comparación Técnica Detallada</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Criterio</th>
+                                <th class="kimball-col">Kimball</th>
+                                <th class="inmon-col">Inmon</th>
+                                <th class="efficiency-col">Eficiencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tiempo de Implementación</strong></td>
+                                <td class="kimball-cell">3-6 meses por data mart</td>
+                                <td class="inmon-cell">1-3 años proyecto completo</td>
+                                <td class="efficiency-winner kimball-winner">🏆 Kimball</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance de Consultas</strong></td>
+                                <td class="kimball-cell">Excelente (desnormalizado)</td>
+                                <td class="inmon-cell">Requiere JOINs complejos</td>
+                                <td class="efficiency-winner kimball-winner">🏆 Kimball</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Integridad de Datos</strong></td>
+                                <td class="kimball-cell">Buena (con disciplina)</td>
+                                <td class="inmon-cell">Excelente (normalización)</td>
+                                <td class="efficiency-winner inmon-winner">🏆 Inmon</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Escalabilidad</strong></td>
+                                <td class="kimball-cell">Horizontal (por proceso)</td>
+                                <td class="inmon-cell">Vertical (arquitectura robusta)</td>
+                                <td class="efficiency-tie">🤝 Empate</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Costo de Desarrollo</strong></td>
+                                <td class="kimball-cell">$50K - $200K</td>
+                                <td class="inmon-cell">$500K - $2M</td>
+                                <td class="efficiency-winner kimball-winner">🏆 Kimball</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Facilidad de Uso</strong></td>
+                                <td class="kimball-cell">Muy alta (usuarios finales)</td>
+                                <td class="inmon-cell">Requiere expertise técnico</td>
+                                <td class="efficiency-winner kimball-winner">🏆 Kimball</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mantenimiento</strong></td>
+                                <td class="kimball-cell">Simple por data mart</td>
+                                <td class="inmon-cell">Complejo pero centralizado</td>
+                                <td class="efficiency-winner kimball-winner">🏆 Kimball</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Flexibilidad Futura</strong></td>
+                                <td class="kimball-cell">Moderada</td>
+                                <td class="inmon-cell">Alta (modelo normalizado)</td>
+                                <td class="efficiency-winner inmon-winner">🏆 Inmon</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Ejemplos Prácticos de Eficiencia -->
+            <div class="efficiency-examples">
+                <h3>Ejemplos Prácticos de Eficiencia</h3>
+                <div class="efficiency-scenarios">
+                    <div class="scenario">
+                        <div class="scenario-header">
+                            <h4><i class="fas fa-stopwatch"></i> Caso: Startup E-commerce</h4>
+                            <span class="scenario-winner kimball-badge">Kimball Gana</span>
+                        </div>
+                        <div class="scenario-details">
+                            <p><strong>Contexto:</strong> Startup necesita análisis de ventas rápido para inversores</p>
+                            <div class="scenario-comparison">
+                                <div class="approach kimball-approach">
+                                    <h5>Con Kimball:</h5>
+                                    <ul>
+                                        <li>Data mart de ventas en 6 semanas</li>
+                                        <li>Reportes listos inmediatamente</li>
+                                        <li>Costo: $80,000</li>
+                                        <li>ROI: 3 meses</li>
+                                    </ul>
+                                </div>
+                                <div class="approach inmon-approach">
+                                    <h5>Con Inmon:</h5>
+                                    <ul>
+                                        <li>DW completo en 18 meses</li>
+                                        <li>Análisis disponibles al final</li>
+                                        <li>Costo: $800,000</li>
+                                        <li>ROI: 24 meses</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scenario">
+                        <div class="scenario-header">
+                            <h4><i class="fas fa-hospital"></i> Caso: Hospital Multinacional - Análisis Detallado</h4>
+                            <span class="scenario-winner inmon-badge">Inmon Gana</span>
+                        </div>
+                        <div class="scenario-details">
+                            <p><strong>Contexto:</strong> Red hospitalaria con 50+ hospitales, múltiples sistemas (pacientes, farmacia, laboratorio, facturación), regulaciones HIPAA estrictas, auditorías gubernamentales frecuentes</p>
+                            
+                            <div class="scenario-comparison">
+                                <div class="approach kimball-approach">
+                                    <h5>Si implementamos Kimball (PROBLEMAS):</h5>
+                                    <ul>
+                                        <li><strong>Data Marts Aislados:</strong> Cada departamento crea su propio data mart (pacientes, farmacia, laboratorio) sin coordinación central</li>
+                                        <li><strong>Datos Duplicados:</strong> La información del paciente se replica en 3-4 data marts diferentes, ocupando 4x más espacio</li>
+                                        <li><strong>Inconsistencias Críticas:</strong> Un paciente puede aparecer como "Juan Pérez" en farmacia, "J. Pérez" en laboratorio, y "Juan P." en facturación</li>
+                                        <li><strong>Auditorías Imposibles:</strong> Los reguladores no pueden rastrear el origen de los datos ni verificar su integridad</li>
+                                        <li><strong>Problemas de Cumplimiento:</strong> HIPAA requiere trazabilidad completa, pero los data marts fragmentados no pueden garantizarla</li>
+                                        <li><strong>Costos Ocultos:</strong> Mantener 4 data marts separados cuesta 3x más que un DW centralizado</li>
+                                    </ul>
+                                    <div style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #ef4444;">
+                                        <strong>Resultado:</strong> El hospital recibe multas de $2M por incumplimiento HIPAA, los médicos no confían en los reportes, y el proyecto se cancela después de 8 meses.
+                                    </div>
+                                </div>
+                                <div class="approach inmon-approach">
+                                    <h5>Con Inmon (SOLUCIÓN):</h5>
+                                    <ul>
+                                        <li><strong>Fuente Única de Verdad:</strong> Un DW central normalizado que integra todos los sistemas hospitalarios</li>
+                                        <li><strong>Normalización Completa:</strong> Cada paciente tiene un ID único, eliminando duplicados y inconsistencias</li>
+                                        <li><strong>Trazabilidad Total:</strong> Cada dato tiene su origen documentado, facilitando auditorías regulatorias</li>
+                                        <li><strong>Cumplimiento HIPAA:</strong> Sistema de auditoría integrado que registra quién accede a qué datos y cuándo</li>
+                                        <li><strong>Integración Real:</strong> Los médicos pueden ver el historial completo del paciente desde un solo lugar</li>
+                                        <li><strong>Escalabilidad:</strong> Agregar nuevos hospitales o sistemas es transparente</li>
+                                    </ul>
+                                    <div style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #10b981;">
+                                        <strong>Resultado:</strong> El hospital pasa todas las auditorías, mejora la atención al paciente en 40%, y el ROI se alcanza en 18 meses.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 8px; margin-top: 2rem; border: 2px solid #e2e8f0;">
+                                <h6 style="color: #1e293b; margin-bottom: 1rem;"><i class="fas fa-lightbulb"></i> ¿Por qué Kimball falla aquí?</h6>
+                                <p style="color: #475569; line-height: 1.6;">
+                                    <strong>Kimball está diseñado para velocidad y simplicidad, no para complejidad regulatoria.</strong> En un hospital, la precisión de los datos es literalmente una cuestión de vida o muerte. Los data marts separados de Kimball crean "silos de información" que pueden llevar a errores médicos, incumplimiento regulatorio y pérdida de confianza en el sistema.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scenario">
+                        <div class="scenario-header">
+                            <h4><i class="fas fa-university"></i> Caso: Universidad Mediana</h4>
+                            <span class="scenario-winner tie-badge">Híbrido</span>
+                        </div>
+                        <div class="scenario-details">
+                            <p><strong>Contexto:</strong> Universidad con múltiples facultades, necesita análisis académico y financiero</p>
+                            <div class="scenario-comparison">
+                                <div class="approach hybrid-approach">
+                                    <h5>Enfoque Híbrido Recomendado:</h5>
+                                    <ul>
+                                        <li><strong>Fase 1:</strong> Data mart académico (Kimball) - 3 meses</li>
+                                        <li><strong>Fase 2:</strong> Data mart financiero (Kimball) - 2 meses</li>
+                                        <li><strong>Fase 3:</strong> DW central normalizado (Inmon) - 8 meses</li>
+                                        <li><strong>Resultado:</strong> Valor inmediato + arquitectura robusta</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métricas de Performance -->
+            <div class="performance-metrics">
+                <h3>Métricas de Performance Comparativas</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Velocidad de Consulta</h4>
+                        <div class="metric-bars">
+                            <div class="metric-bar">
+                                <span class="metric-label">Kimball (Estrella)</span>
+                                <div class="bar kimball-bar" style="width: 95%">95%</div>
+                            </div>
+                            <div class="metric-bar">
+                                <span class="metric-label">Inmon (3NF)</span>
+                                <div class="bar inmon-bar" style="width: 60%">60%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Facilidad de Desarrollo</h4>
+                        <div class="metric-bars">
+                            <div class="metric-bar">
+                                <span class="metric-label">Kimball</span>
+                                <div class="bar kimball-bar" style="width: 90%">90%</div>
+                            </div>
+                            <div class="metric-bar">
+                                <span class="metric-label">Inmon</span>
+                                <div class="bar inmon-bar" style="width: 40%">40%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Integridad de Datos</h4>
+                        <div class="metric-bars">
+                            <div class="metric-bar">
+                                <span class="metric-label">Kimball</span>
+                                <div class="bar kimball-bar" style="width: 75%">75%</div>
+                            </div>
+                            <div class="metric-bar">
+                                <span class="metric-label">Inmon</span>
+                                <div class="bar inmon-bar" style="width: 95%">95%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Escalabilidad Empresarial</h4>
+                        <div class="metric-bars">
+                            <div class="metric-bar">
+                                <span class="metric-label">Kimball</span>
+                                <div class="bar kimball-bar" style="width: 70%">70%</div>
+                            </div>
+                            <div class="metric-bar">
+                                <span class="metric-label">Inmon</span>
+                                <div class="bar inmon-bar" style="width: 90%">90%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recomendaciones Finales -->
+            <div class="final-recommendations">
+                <h3>¿Cuál Elegir? Matriz de Decisión</h3>
+                <div class="decision-matrix">
+                    <div class="decision-card strong-kimball">
+                        <h4><i class="fas fa-rocket"></i> Elige Kimball si:</h4>
+                        <ul>
+                            <li>Empresa pequeña-mediana (&lt;500 empleados)</li>
+                            <li>Presupuesto limitado (&lt;$200K)</li>
+                            <li>Necesitas resultados en &lt;6 meses</li>
+                            <li>Usuarios no técnicos</li>
+                            <li>Procesos de negocio bien definidos</li>
+                            <li>Enfoque en BI y reportes</li>
+                        </ul>
+                        <div class="recommendation-score">
+                            <span class="score">Puntuación: 85%</span>
+                            <span class="use-case">Casos típicos: Retail, E-commerce, Pequeñas manufactura</span>
+                        </div>
+                    </div>
+
+                    <div class="decision-card strong-inmon">
+                        <h4><i class="fas fa-building"></i> Elige Inmon si:</h4>
+                        <ul>
+                            <li>Empresa grande (&gt;1000 empleados)</li>
+                            <li>Presupuesto considerable (&gt;$500K)</li>
+                            <li>Puedes esperar 2-3 años</li>
+                            <li>Equipo técnico especializado</li>
+                            <li>Múltiples fuentes de datos complejas</li>
+                            <li>Regulaciones estrictas</li>
+                        </ul>
+                        <div class="recommendation-score">
+                            <span class="score">Puntuación: 80%</span>
+                            <span class="use-case">Casos típicos: Banca, Seguros, Gobierno, Grandes corporaciones</span>
+                        </div>
+                    </div>
+
+                    <div class="decision-card hybrid-approach">
+                        <h4><i class="fas fa-balance-scale"></i> Enfoque Híbrido si:</h4>
+                        <ul>
+                            <li>Empresa mediana-grande</li>
+                            <li>Necesitas valor inmediato Y robustez</li>
+                            <li>Implementación por fases</li>
+                            <li>Múltiples departamentos</li>
+                            <li>Evolución gradual</li>
+                        </ul>
+                        <div class="recommendation-score">
+                            <span class="score">Puntuación: 90%</span>
+                            <span class="use-case">Casos típicos: Universidades, Hospitales medianos, Empresas en crecimiento</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios y Conclusiones -->
+    <section class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title text-white">Beneficios de la Metodología Kimball</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Implementación Rápida</h3>
+                    <p>Entrega valor de negocio en semanas, no años</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Facilidad de Uso</h3>
+                    <p>Los usuarios pueden crear reportes intuitivamente</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Rendimiento</h3>
+                    <p>Consultas optimizadas para análisis y reportes</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <h3>Escalabilidad</h3>
+                    <p>Crece orgánicamente con las necesidades del negocio</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Costo-Efectivo</h3>
+                    <p>ROI rápido con inversión inicial menor</p>
+                </div>
+                <div class="benefit-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Adopción del Usuario</h3>
+                    <p>Mayor satisfacción y uso por parte de los usuarios finales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección para PDF (oculta en pantalla) -->
+    <div id="pdf-content" class="pdf-only">
+        <div class="pdf-header">
+            <h1><i class="fas fa-database"></i> Metodología Kimball - UPeU</h1>
+            <p class="pdf-subtitle">Implementación Productos Unión - Universidad Peruana Unión</p>
+            <div class="pdf-date">Generado el: <span id="pdf-date"></span></div>
+        </div>
+
+        <!-- Resumen Ejecutivo -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-star"></i> Resumen Ejecutivo</h2>
+            <p><strong>La Metodología Kimball</strong> es un enfoque bottom-up para Data Warehousing que prioriza entrega rápida de valor (3-6 meses vs 2-3 años), facilidad de uso y ROI inmediato.</p>
+            
+            <div style="background: #f0f9ff; padding: 15px; border-left: 4px solid #2563eb; margin: 15px 0;">
+                <h3><i class="fas fa-university"></i> Caso de Éxito: UPeU - Productos Unión</h3>
+                <div class="key-points">
+                    <div class="point">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span><strong>8 sedes</strong> a nivel nacional (Lima, Arequipa, Trujillo, Cusco)</span>
+                    </div>
+                    <div class="point">
+                        <i class="fas fa-users"></i>
+                        <span><strong>25,000+</strong> estudiantes beneficiados</span>
+                    </div>
+                    <div class="point">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span><strong>S/ 2.5M</strong> ventas anuales consolidadas</span>
+                    </div>
+                    <div class="point">
+                        <i class="fas fa-chart-line"></i>
+                        <span><strong>35%</strong> margen de utilidad optimizado</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Esquema Estrella UPeU -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-star"></i> Esquema Estrella - Productos Unión</h2>
+            <div style="background: #f8fafc; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                <h3><i class="fas fa-table"></i> Tabla de Hechos Central: HECHOS_VENTAS_PRODUCTOS</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 10px;">
+                    <div>
+                        <strong>Métricas Clave:</strong>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            <li>cantidad_vendida</li>
+                            <li>monto_total</li>
+                            <li>costo_produccion</li>
+                            <li>ganancia_neta</li>
+                            <li>descuentos</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong>4 Dimensiones:</strong>
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            <li><strong>DIM_TIEMPO:</strong> Períodos académicos, exámenes</li>
+                            <li><strong>DIM_PRODUCTO:</strong> Lácteos, panadería, categorías</li>
+                            <li><strong>DIM_SEDE:</strong> Lima, Arequipa, Trujillo, Cusco</li>
+                            <li><strong>DIM_CLIENTE:</strong> Estudiantes, docentes, público</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proceso Solucionando Problema -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-cogs"></i> Proceso: De Problema a Solución</h2>
+            <div style="background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; margin: 15px 0;">
+                <h3><i class="fas fa-exclamation-triangle"></i> PROBLEMA INICIAL</h3>
+                <p><strong>UPeU tenía:</strong> Ventas dispersas sin análisis, inventarios descontrolados por sede, falta de KPIs consolidados, decisiones basadas en intuición.</p>
+            </div>
+            
+            <div style="background: #f0fdf4; padding: 15px; border-left: 4px solid #10b981; margin: 15px 0;">
+                <h3><i class="fas fa-check-circle"></i> SOLUCIÓN KIMBALL (4 Pasos)</h3>
+                <ol style="margin: 10px 0; padding-left: 25px;">
+                    <li><strong>Proceso de Negocio:</strong> Ventas de productos alimentarios por sede</li>
+                    <li><strong>Granularidad:</strong> Cada venta individual por producto, cliente, fecha y sede</li>
+                    <li><strong>Dimensiones:</strong> Tiempo, Producto, Sede, Cliente (contexto de análisis)</li>
+                    <li><strong>Hechos:</strong> Métricas cuantificables (ventas, costos, ganancias)</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Arquitectura Nacional -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-sitemap"></i> Arquitectura Nacional UPeU</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                <div style="background: #dbeafe; padding: 15px; border-radius: 8px;">
+                    <h4><i class="fas fa-map-marker-alt"></i> Lima (Sede Principal)</h4>
+                    <ul style="margin: 5px 0; padding-left: 20px; font-size: 0.9rem;">
+                        <li>🏭 Planta de producción principal</li>
+                        <li>📊 Data Mart de Producción</li>
+                        <li>💰 Data Mart Financiero</li>
+                        <li>🚚 Data Mart Logística</li>
+                    </ul>
+                </div>
+                <div style="background: #d1fae5; padding: 15px; border-radius: 8px;">
+                    <h4><i class="fas fa-map-marker-alt"></i> Arequipa</h4>
+                    <ul style="margin: 5px 0; padding-left: 20px; font-size: 0.9rem;">
+                        <li>🥛 Productos lácteos regionales</li>
+                        <li>📈 Data Mart Ventas Sur</li>
+                        <li>👥 Data Mart Clientes</li>
+                        <li>📦 Inventario regional</li>
+                    </ul>
+                </div>
+                <div style="background: #fef3c7; padding: 15px; border-radius: 8px;">
+                    <h4><i class="fas fa-map-marker-alt"></i> Trujillo</h4>
+                    <ul style="margin: 5px 0; padding-left: 20px; font-size: 0.9rem;">
+                        <li>🌾 Productos costa norte</li>
+                        <li>📊 Data Mart Ventas Norte</li>
+                        <li>🚛 Distribución regional</li>
+                        <li>💹 Análisis de mercado</li>
+                    </ul>
+                </div>
+                <div style="background: #e9d5ff; padding: 15px; border-radius: 8px;">
+                    <h4><i class="fas fa-map-marker-alt"></i> Cusco</h4>
+                    <ul style="margin: 5px 0; padding-left: 20px; font-size: 0.9rem;">
+                        <li>🏔️ Productos andinos</li>
+                        <li>🎯 Data Mart Turismo</li>
+                        <li>🌿 Productos orgánicos</li>
+                        <li>📋 Trazabilidad regional</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: linear-gradient(to right, #ddd6fe, #c7d2fe, #bfdbfe); padding: 15px; border-radius: 8px; text-align: center; margin-top: 15px;">
+                <strong>Flujo ETL:</strong> Sedes Regionales → Staging Area → Data Warehouse Nacional
+            </div>
+        </section>
+
+        <!-- KPIs Críticos -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-chart-pie"></i> KPIs Estratégicos Alcanzados</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                <div style="background: #dbeafe; padding: 15px; border-radius: 8px; text-align: center;">
+                    <h4><i class="fas fa-chart-line"></i> Dashboard Nacional</h4>
+                    <div style="font-size: 0.9rem;">
+                        <p><strong>S/ 2.5M</strong> Ventas Totales</p>
+                        <p><strong>35%</strong> Margen Utilidad</p>
+                        <p><strong>Yogurt UPeU</strong> Producto Top</p>
+                        <p><strong>Lima</strong> Sede Líder</p>
+                    </div>
+                </div>
+                <div style="background: #d1fae5; padding: 15px; border-radius: 8px; text-align: center;">
+                    <h4><i class="fas fa-cogs"></i> Operacional</h4>
+                    <div style="font-size: 0.9rem;">
+                        <p><strong>12x/año</strong> Rotación Inventario</p>
+                        <p><strong>92%</strong> Satisfacción Estudiantes</p>
+                        <p><strong>24h</strong> Tiempo Entrega</p>
+                        <p><strong>5 productos/año</strong> Innovación</p>
+                    </div>
+                </div>
+                <div style="background: #fef3c7; padding: 15px; border-radius: 8px; text-align: center;">
+                    <h4><i class="fas fa-graduation-cap"></i> Académico</h4>
+                    <div style="font-size: 0.9rem;">
+                        <p><strong>850</strong> Estudiantes Involucrados</p>
+                        <p><strong>15</strong> Proyectos I+D</p>
+                        <p><strong>120</strong> Prácticas Profesionales</p>
+                        <p><strong>25</strong> Tesis Relacionadas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conceptos Fundamentales -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-lightbulb"></i> Conceptos Fundamentales</h2>
+            
+            <div class="concepts-grid">
+                <div class="concept-box">
+                    <h3><i class="fas fa-table"></i> Tablas de Hechos</h3>
+                    <ul>
+                        <li>Contienen métricas numéricas</li>
+                        <li>Claves foráneas a dimensiones</li>
+                        <li>Datos transaccionales</li>
+                        <li>Ejemplo: Ventas, Cantidad, Descuento</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h3><i class="fas fa-tags"></i> Tablas de Dimensiones</h3>
+                    <ul>
+                        <li>Atributos descriptivos</li>
+                        <li>Contexto del negocio</li>
+                        <li>Filtros y agrupaciones</li>
+                        <li>Ejemplo: Producto, Cliente, Tiempo</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Comparación Kimball vs Inmon - Cuándo Usar -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-balance-scale"></i> Kimball vs Inmon - Cuándo Usar Cada Uno</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; border-left: 4px solid #3b82f6;">
+                    <h3>✅ Kimball - Mejor para:</h3>
+                    <ul style="margin: 10px 0; padding-left: 20px; font-size: 0.9rem;">
+                        <li><strong>PyMEs y universidades</strong> (ROI rápido)</li>
+                        <li><strong>Equipos pequeños</strong> (3-5 personas)</li>
+                        <li><strong>Presupuestos limitados</strong></li>
+                        <li><strong>Análisis específicos</strong> (ventas, inventarios)</li>
+                    </ul>
+                    <p style="margin: 5px 0; font-size: 0.85rem;"><strong>Tiempo:</strong> 3-6 meses | <strong>Costo:</strong> S/ 150K-600K</p>
+                </div>
+                <div style="background: #fef3c7; padding: 15px; border-radius: 8px; border-left: 4px solid #f59e0b;">
+                    <h3>✅ Inmon - Mejor para:</h3>
+                    <ul style="margin: 10px 0; padding-left: 20px; font-size: 0.9rem;">
+                        <li><strong>Grandes corporaciones</strong> (regulaciones estrictas)</li>
+                        <li><strong>Hospitales multinacionales</strong></li>
+                        <li><strong>Bancos</strong> (auditorías frecuentes)</li>
+                        <li><strong>Integración total</strong> (todos los procesos)</li>
+                    </ul>
+                    <p style="margin: 5px 0; font-size: 0.85rem;"><strong>Tiempo:</strong> 1-3 años | <strong>Costo:</strong> S/ 1.5M-6M</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Métricas de Éxito UPeU -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-medal"></i> Métricas de Éxito del Proyecto UPeU</h2>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center;">
+                <div style="background: #d1fae5; padding: 15px; border-radius: 8px;">
+                    <h4 style="margin: 5px 0; color: #059669;">📊 Tiempo</h4>
+                    <p style="margin: 0; font-weight: bold; font-size: 1.1rem;">12-16 semanas</p>
+                    <p style="margin: 0; font-size: 0.8rem;">vs 2-3 años tradicional</p>
+                </div>
+                <div style="background: #dbeafe; padding: 15px; border-radius: 8px;">
+                    <h4 style="margin: 5px 0; color: #1e40af;">💰 ROI</h4>
+                    <p style="margin: 0; font-weight: bold; font-size: 1.1rem;">6 meses</p>
+                    <p style="margin: 0; font-size: 0.8rem;">retorno visible</p>
+                </div>
+                <div style="background: #fef3c7; padding: 15px; border-radius: 8px;">
+                    <h4 style="margin: 5px 0; color: #d97706;">👥 Adopción</h4>
+                    <p style="margin: 0; font-weight: bold; font-size: 1.1rem;">80%</p>
+                    <p style="margin: 0; font-size: 0.8rem;">usuarios activos</p>
+                </div>
+                <div style="background: #e9d5ff; padding: 15px; border-radius: 8px;">
+                    <h4 style="margin: 5px 0; color: #7c3aed;">⚡ Performance</h4>
+                    <p style="margin: 0; font-weight: bold; font-size: 1.1rem;">< 5 seg</p>
+                    <p style="margin: 0; font-size: 0.8rem;">consultas complejas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recomendaciones Finales -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-lightbulb"></i> Recomendaciones para Implementación Exitosa</h2>
+            <div style="background: #f0fdf4; padding: 20px; border-left: 4px solid #10b981; border-radius: 8px;">
+                <h3 style="margin: 0 0 15px 0; color: #059669;">🎯 Para Implementar Kimball con Éxito:</h3>
+                <ol style="margin: 0; padding-left: 25px; font-size: 0.95rem;">
+                    <li style="margin-bottom: 8px;"><strong>Comience pequeño:</strong> Un proceso específico (ej: ventas por sede)</li>
+                    <li style="margin-bottom: 8px;"><strong>Involucre usuarios finales:</strong> Validación constante con directores</li>
+                    <li style="margin-bottom: 8px;"><strong>Iteración rápida:</strong> Sprints de 2-3 semanas</li>
+                    <li style="margin-bottom: 8px;"><strong>Capacitación intensiva:</strong> Usuarios autónomos</li>
+                    <li style="margin-bottom: 8px;"><strong>Escalabilidad planificada:</strong> Nuevas fuentes de datos</li>
+                </ol>
+            </div>
+            
+            <div style="background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; border-radius: 8px; margin-top: 15px;">
+                <p style="margin: 0; font-size: 0.9rem;"><strong>⚠️ Advertencia:</strong> No use Kimball para empresas con regulaciones críticas (hospitales grandes, bancos) donde la integridad de datos es vital.</p>
+            </div>
+        </section>
+
+        <!-- Proceso de 4 Pasos -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-list-ol"></i> Proceso de Implementación</h2>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Selección del Proceso de Negocio</h3>
+                        <p>Identificar el proceso más crítico para comenzar (ej: ventas, inventario)</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Declarar la Granularidad</h3>
+                        <p>Definir el nivel de detalle más bajo (ej: una línea por transacción)</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Identificar las Dimensiones</h3>
+                        <p>Determinar perspectivas de análisis (Tiempo, Producto, Cliente, etc.)</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Identificar los Hechos</h3>
+                        <p>Definir métricas numéricas medibles (Monto, Cantidad, Descuento)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparación Kimball vs Inmon -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-balance-scale"></i> Kimball vs Inmon - Comparación</h2>
+            
+            <div class="comparison-summary">
+                <div class="methodology kimball-summary">
+                    <h3><i class="fas fa-rocket"></i> Metodología Kimball</h3>
+                    <div class="method-stats">
+                        <div class="stat"><i class="fas fa-clock"></i> 3-6 meses</div>
+                        <div class="stat"><i class="fas fa-dollar-sign"></i> $50K-$200K</div>
+                        <div class="stat"><i class="fas fa-tachometer-alt"></i> 95% velocidad</div>
+                    </div>
+                    <div class="advantages">
+                        <h4>Ventajas:</h4>
+                        <ul>
+                            <li>Implementación rápida</li>
+                            <li>Facilidad de uso</li>
+                            <li>Costo efectivo</li>
+                            <li>Performance superior</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="methodology inmon-summary">
+                    <h3><i class="fas fa-building"></i> Metodología Inmon</h3>
+                    <div class="method-stats">
+                        <div class="stat"><i class="fas fa-clock"></i> 1-3 años</div>
+                        <div class="stat"><i class="fas fa-dollar-sign"></i> $500K-$2M</div>
+                        <div class="stat"><i class="fas fa-shield-alt"></i> 95% integridad</div>
+                    </div>
+                    <div class="advantages">
+                        <h4>Ventajas:</h4>
+                        <ul>
+                            <li>Integridad de datos</li>
+                            <li>Escalabilidad empresarial</li>
+                            <li>Flexibilidad estructural</li>
+                            <li>Normalización completa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision-guide">
+                <h3><i class="fas fa-compass"></i> Guía de Decisión</h3>
+                <div class="decision-row">
+                    <div class="decision-item">
+                        <i class="fas fa-check-circle kimball-color"></i>
+                        <span><strong>Elegir Kimball:</strong> Empresas pequeñas-medianas, presupuesto limitado, necesidad de resultados rápidos</span>
+                    </div>
+                    <div class="decision-item">
+                        <i class="fas fa-check-circle inmon-color"></i>
+                        <span><strong>Elegir Inmon:</strong> Grandes corporaciones, regulaciones estrictas, múltiples fuentes complejas</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Casos de Uso por Industria -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-industry"></i> Casos de Uso por Industria</h2>
+            
+            <div class="industry-compact">
+                <p><strong><i class="fas fa-shopping-cart"></i> E-commerce:</strong> Análisis de ventas online. Granularidad: línea de pedido por producto. Dimensiones: Tiempo, Producto, Cliente, Geografía.</p>
+                
+                <p><strong><i class="fas fa-university"></i> Bancario:</strong> Análisis de transacciones. Granularidad: transacción por cuenta/día. Dimensiones: Tiempo, Cliente, Cuenta, Sucursal.</p>
+                
+                <p><strong><i class="fas fa-hospital"></i> Hospitalario:</strong> Análisis de atención médica. Granularidad: consulta por paciente/médico. Dimensiones: Tiempo, Paciente, Médico, Departamento.</p>
+            </div>
+        </section>
+
+        <!-- Beneficios Clave -->
+        <section class="pdf-section">
+            <h2><i class="fas fa-trophy"></i> Beneficios Clave de Kimball</h2>
+            
+            <div class="benefits-summary">
+                <div class="benefit-item">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                        <h4>Implementación Rápida</h4>
+                        <p>Entrega valor en semanas, no años</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h4>Facilidad de Uso</h4>
+                        <p>Usuarios pueden crear reportes intuitivamente</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <div>
+                        <h4>Alto Rendimiento</h4>
+                        <p>Consultas optimizadas para análisis</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <div>
+                        <h4>Escalabilidad</h4>
+                        <p>Crece con las necesidades del negocio</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer PDF -->
+        <div class="pdf-footer">
+            <p><i class="fas fa-info-circle"></i> Este documento resume la Metodología Kimball para Data Warehousing</p>
+            <p><i class="fas fa-calendar"></i> Documento generado automáticamente desde presentación web interactiva</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Presentación Metodología Kimball - Diseñado para exposición académica</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Tabs functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Animación de aparición en scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animación a elementos
+        document.querySelectorAll('.intro-card, .concept-card, .timeline-item, .benefit-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Efecto hover en tarjetas
+        document.querySelectorAll('.intro-card, .concept-card, .benefit-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Función para generar PDF
+        function generatePDF() {
+            // Actualizar fecha
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('es-ES', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('pdf-date').textContent = dateStr;
+
+            // Mostrar notificación
+            showPDFNotification();
+            
+            // Limpiar el contenido y preparar para impresión
+            const pdfContent = document.getElementById('pdf-content');
+            pdfContent.style.height = 'auto';
+            pdfContent.style.overflow = 'visible';
+
+            // Configurar estilos para impresión
+            const printStyles = document.createElement('style');
+            printStyles.textContent = `
+                @media print {
+                    /* Reset completo para impresión */
+                    * {
+                        -webkit-print-color-adjust: exact !important;
+                        color-adjust: exact !important;
+                    }
+                    
+                    /* Ocultar todo excepto el contenido PDF */
+                    body > *:not(#pdf-content) {
+                        display: none !important;
+                    }
+                    
+                    body {
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        font-family: 'Inter', Arial, sans-serif !important;
+                    }
+                    
+                    #pdf-content {
+                        display: block !important;
+                        visibility: visible !important;
+                        position: relative !important;
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        margin: 0 !important;
+                        padding: 0 !important;
+                        background: white !important;
+                    }
+                    
+                    /* Configuración de página */
+                    @page {
+                        margin: 1.5cm;
+                        size: A4;
+                    }
+                    
+                    /* Estructura del contenido */
+                    .pdf-header {
+                        margin-bottom: 2rem !important;
+                        page-break-after: avoid !important;
+                    }
+                    
+                    .pdf-section {
+                        margin-bottom: 2rem !important;
+                        page-break-inside: avoid !important;
+                    }
+                    
+                    .pdf-section:last-child {
+                        margin-bottom: 1rem !important;
+                    }
+                    
+                    /* Evitar cortes problemáticos */
+                    h1, h2, h3, h4 {
+                        page-break-after: avoid !important;
+                        margin-top: 1rem !important;
+                        margin-bottom: 0.5rem !important;
+                    }
+                    
+                    /* Elementos que no deben cortarse */
+                    .step, .methodology, .benefit-item, .industry, .concept-box {
+                        page-break-inside: avoid !important;
+                        margin-bottom: 1rem !important;
+                    }
+                    
+                    /* Grids para impresión */
+                    .key-points, .concepts-grid, .process-steps, 
+                    .comparison-summary, .benefits-summary {
+                        display: block !important;
+                    }
+                    
+                    .key-points > *, .concepts-grid > *, .process-steps > *,
+                    .comparison-summary > *, .benefits-summary > * {
+                        display: block !important;
+                        margin-bottom: 1rem !important;
+                        page-break-inside: avoid !important;
+                    }
+                    
+                    /* Iconos Font Awesome */
+                    .fas, .far, .fab {
+                        font-family: "Font Awesome 6 Free" !important;
+                        -webkit-font-smoothing: antialiased !important;
+                        display: inline-block !important;
+                        font-style: normal !important;
+                        font-variant: normal !important;
+                        text-rendering: auto !important;
+                        line-height: 1 !important;
+                    }
+                    
+                    /* Colores para impresión */
+                    .pdf-header h1, .pdf-section h2, h3 {
+                        color: #2563eb !important;
+                    }
+                    
+                    /* Footer */
+                    .pdf-footer {
+                        page-break-inside: avoid !important;
+                        margin-top: 2rem !important;
+                    }
+                }
+            `;
+            
+            document.head.appendChild(printStyles);
+            
+            // Pequeño delay para asegurar que los estilos se aplican
+            setTimeout(() => {
+                window.print();
+                
+                // Remover estilos después de la impresión
+                setTimeout(() => {
+                    document.head.removeChild(printStyles);
+                }, 1000);
+            }, 500);
+        }
+
+        // Cursor personalizado
+        const cursor = document.querySelector('.custom-cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        
+        // Efecto hover en elementos interactivos
+        const interactiveElements = document.querySelectorAll('a, button, .stat, .intro-card, .concept-card, .benefit-card');
+        
+        interactiveElements.forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover');
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover');
+            });
+        });
+        
+        // Función para mostrar notificación
+        function showPDFNotification() {
+            // Crear notificación
+            const notification = document.createElement('div');
+            notification.className = 'pdf-notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Preparando PDF para descarga...</span>
+                    <div class="notification-progress"></div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animar entrada
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // Remover después de 3 segundos
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
